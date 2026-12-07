@@ -1,0 +1,123 @@
+<view class="page edit-job">
+    <view class="intro">
+        <text class="intro-title">编辑职位</text>
+        <text class="intro-desc">修改招聘信息，或把职位下架 / 重新上架</text>
+    </view>
+
+    <view class="card status-card">
+        <view class="status-head">
+            <text class="card-title">职位状态</text>
+            <text class="status-badge {{statusBadgeClass}}">{{statusText}}</text>
+        </view>
+        <text class="card-desc">{{statusHint}}</text>
+        <view class="status-btn" bindtap="toggleStatus">{{statusBtnText}}</view>
+    </view>
+
+    <view class="card form-card" wx:if="{{showForm}}">
+        <view class="field">
+            <text class="label">职位名称 <text class="required">*</text></text>
+            <input class="input {{fieldClass.title}}" placeholder="例如：OpenHarmony 应用开发工程师" data-field="title" value="{{form.title}}" bindinput="handleInput" />
+            <text class="field-error" wx:if="{{errors.title}}">{{errors.title}}</text>
+        </view>
+
+        <view class="field">
+            <text class="label">企业名称 <text class="required">*</text></text>
+            <input class="input {{fieldClass.company}}" placeholder="请输入企业名称" data-field="company" value="{{form.company}}" bindinput="handleInput" />
+            <text class="field-error" wx:if="{{errors.company}}">{{errors.company}}</text>
+        </view>
+
+        <view class="field">
+            <text class="label">招聘类型</text>
+            <view class="picker select-trigger" data-field="type" bindtap="openOptionSheet">
+                <text wx:if="{{form.type === 'campus'}}">校园招聘</text>
+                <text wx:else>社会招聘</text>
+                <text class="picker-arrow">▾</text>
+            </view>
+        </view>
+
+        <view class="field-row">
+            <view class="field half">
+                <text class="label">薪资范围 <text class="required">*</text></text>
+                <view class="picker select-trigger {{fieldClass.salary}}" data-field="salary" bindtap="goSalaryPicker">
+                    <text wx:if="{{form.salary}}">{{form.salary}}</text>
+                    <text class="picker-placeholder" wx:else>点此填区间</text>
+                    <text class="picker-arrow">▾</text>
+                </view>
+                <text class="field-error" wx:if="{{errors.salary}}">{{errors.salary}}</text>
+            </view>
+            <view class="field half">
+                <text class="label">工作城市 <text class="required">*</text></text>
+                <view class="picker select-trigger {{fieldClass.city}}" bindtap="goCityPicker">
+                    <text wx:if="{{form.city}}">{{form.city}}</text>
+                    <text class="picker-placeholder" wx:else>点此选择城市</text>
+                    <text class="picker-arrow">▾</text>
+                </view>
+                <text class="field-error" wx:if="{{errors.city}}">{{errors.city}}</text>
+            </view>
+        </view>
+
+        <view class="field">
+            <text class="label">技术方向</text>
+            <view class="picker select-trigger" data-field="skill" bindtap="goSkillPicker">
+                <text wx:if="{{form.skill}}">{{form.skill}}</text>
+                <text class="picker-placeholder" wx:else>点此选择</text>
+                <text class="picker-arrow">▾</text>
+            </view>
+        </view>
+
+        <view class="field">
+            <text class="label">工作地点（地图选点）</text>
+            <view class="location-row">
+                <input class="input" placeholder="详细地址，选点后自动填入" data-field="location" value="{{form.location}}" bindinput="handleInput" />
+                <view class="location-btn" bindtap="chooseLocation">选点</view>
+            </view>
+            <text class="location-picked" wx:if="{{form.locationName}}">已选位置：{{form.locationName}}</text>
+            <text class="location-hint" wx:if="{{!form.locationName}}">点「选点」打开地图，选好后自动填地址；也可以手动填写</text>
+            <view class="location-clear" wx:if="{{form.locationName}}" bindtap="clearLocation">清除位置</view>
+        </view>
+
+        <view class="field">
+            <text class="label">截止日期</text>
+            <view class="picker select-trigger" data-field="deadline" bindtap="goDatePicker">
+                <text wx:if="{{form.deadline}}">{{form.deadline}}</text>
+                <text class="picker-placeholder" wx:else>点此打开日历</text>
+                <text class="picker-arrow">▾</text>
+            </view>
+        </view>
+
+        <view class="field">
+            <text class="label">职位描述 <text class="required">*</text></text>
+            <textarea class="textarea {{fieldClass.desc}}" placeholder="简单描述岗位职责和工作内容" data-field="desc" value="{{form.desc}}" bindinput="handleInput" maxlength="500" />
+            <text class="field-error" wx:if="{{errors.desc}}">{{errors.desc}}</text>
+        </view>
+    </view>
+
+    <view class="form-error" wx:if="{{formError}}">{{formError}}</view>
+
+    <block wx:if="{{showForm}}">
+        <button class="primary-btn submit-btn" disabled="{{submitting}}" bindtap="handleSubmit">{{submitText}}</button>
+        <view class="tip">保存后立即对求职者可见；下架的职位不会被推荐或搜索到。</view>
+    </block>
+</view>
+
+<!-- 字段选择列表：点表单字段才弹出，选中即填入 -->
+<view class="option-mask" wx:if="{{showOptionSheet}}" bindtap="closeOptionSheet">
+    <view class="option-sheet" catchtap="noop">
+        <view class="option-sheet-head">
+            <text class="option-sheet-title">{{sheetTitle}}</text>
+            <text class="option-sheet-close" bindtap="closeOptionSheet">关闭</text>
+        </view>
+        <view class="option-sheet-hint" wx:if="{{sheetHint}}">{{sheetHint}}</view>
+        <scroll-view class="option-sheet-list" scroll-y style="height: {{sheetListHeight}}rpx;">
+            <view class="option-item {{item.itemClass}}" wx:for="{{sheetOptions}}" wx:key="value" data-value="{{item.value}}" bindtap="chooseOption">
+                <text class="option-item-label">{{item.label}}</text>
+                <text class="option-item-check" wx:if="{{item.selected}}">✓</text>
+            </view>
+        </scroll-view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

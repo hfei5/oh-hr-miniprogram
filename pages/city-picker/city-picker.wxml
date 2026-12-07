@@ -1,0 +1,48 @@
+<view class="city-page">
+    <!-- 搜索 -->
+    <view class="search-bar">
+        <view class="search-box">
+            <text class="search-icon">🔍</text>
+            <input class="search-input" placeholder="输入城市名搜索" value="{{keyword}}" bindinput="handleSearchInput" />
+            <text class="search-clear" wx:if="{{keyword}}" bindtap="clearSearch">×</text>
+        </view>
+    </view>
+
+    <!-- 搜索结果 -->
+    <view class="section" wx:if="{{showSearch}}">
+        <text class="section-title">搜索结果</text>
+        <view class="city-grid" wx:if="{{searchResults.length > 0}}">
+            <view class="city-chip {{item.itemClass}}" wx:for="{{searchResults}}" wx:key="name" data-city="{{item.name}}" bindtap="selectCity">{{item.name}}</view>
+        </view>
+        <view class="empty-tip" wx:else>没有找到匹配的城市</view>
+    </view>
+
+    <block wx:if="{{!showSearch}}">
+        <!-- 热门城市 -->
+        <view class="section" id="section-hot">
+            <text class="section-title">热门城市</text>
+            <view class="city-grid">
+                <view class="city-chip {{item.itemClass}}" wx:for="{{hotCities}}" wx:key="name" data-city="{{item.name}}" bindtap="selectCity">{{item.name}}</view>
+            </view>
+        </view>
+
+        <!-- A-Z 分组 -->
+        <view class="section" wx:for="{{groups}}" wx:for-item="group" wx:key="letter">
+            <text class="section-title letter-title" id="letter-{{group.letter}}">{{group.letter}}</text>
+            <view class="city-grid">
+                <view class="city-chip {{city.itemClass}}" wx:for="{{group.cities}}" wx:for-item="city" wx:key="name" data-city="{{city.name}}" bindtap="selectCity">{{city.name}}</view>
+            </view>
+        </view>
+    </block>
+
+    <!-- 右侧字母索引 -->
+    <view class="letter-index" wx:if="{{!showSearch}}">
+        <text class="index-item" data-letter="热" bindtap="scrollToLetter">热</text>
+        <text class="index-item" wx:for="{{letters}}" wx:key="*this" data-letter="{{item}}" bindtap="scrollToLetter">{{item}}</text>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

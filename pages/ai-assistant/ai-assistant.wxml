@@ -1,0 +1,46 @@
+<view class="page chat-page">
+    <view class="login-prompt card" wx:if="{{!loggedIn}}">
+        <text class="prompt-title">登录后使用 AI 求职助手</text>
+        <text class="prompt-desc">登录后可以结合你的简历，提供更贴合你的建议。</text>
+        <view class="primary-btn" bindtap="goLogin">立即登录</view>
+    </view>
+
+    <view class="role-prompt card" wx:if="{{loggedIn && !isSeeker}}">
+        <text class="prompt-title">AI 求职助手仅对求职者开放</text>
+        <text class="prompt-desc">招聘者账号可在候选人简历页使用 AI 面试建议。</text>
+    </view>
+
+    <block wx:if="{{showChat}}">
+        <scroll-view class="msg-scroll" scroll-y scroll-into-view="{{scrollTo}}">
+            <view class="msg-list">
+                <view class="{{item.rowClass}}" wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}">
+                    <view class="avatar" wx:if="{{item.role === 'assistant'}}">AI</view>
+                    <view class="bubble-wrap">
+                        <text class="bubble">{{item.content}}</text>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+
+        <view class="quick-area" wx:if="{{showQuick}}">
+            <text class="quick-title">试试这样问</text>
+            <view class="quick-row">
+                <view class="quick-chip" wx:for="{{quickQuestions}}" wx:key="*this" data-text="{{item}}" bindtap="useQuick">{{item}}</view>
+            </view>
+        </view>
+
+        <view class="source-text" wx:if="{{sourceText}}">{{sourceText}}</view>
+
+        <view class="input-bar">
+            <input class="msg-input" value="{{inputText}}" bindinput="onInput" placeholder="输入你的问题…" confirm-type="send" bindconfirm="send" />
+            <view class="send-btn {{sendBtnClass}}" bindtap="send">{{sendBtnText}}</view>
+        </view>
+
+        <view class="outline-btn" bindtap="goResume">返回简历中心</view>
+    </block>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

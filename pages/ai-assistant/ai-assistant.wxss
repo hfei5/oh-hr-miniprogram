@@ -1,0 +1,182 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f5f8f8;
+}
+
+.card {
+    margin: 24rpx;
+    padding: 28rpx;
+    border-radius: 18rpx;
+    background: #ffffff;
+}
+
+.prompt-title {
+    display: block;
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #1e3331;
+}
+
+.prompt-desc {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 24rpx;
+    line-height: 1.7;
+    color: #6e8381;
+}
+
+.primary-btn,
+.outline-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 88rpx;
+    margin: 24rpx;
+    padding: 0;
+    border-radius: 16rpx;
+    font-size: 28rpx;
+    line-height: 88rpx;
+    box-sizing: border-box;
+}
+
+.primary-btn {
+    background: #0b6b68;
+    color: #ffffff;
+}
+
+.outline-btn {
+    background: #ffffff;
+    color: #0b6b68;
+    border: 2rpx solid #0b6b68;
+}
+
+.msg-scroll {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+.msg-list {
+    padding: 24rpx 24rpx 12rpx;
+}
+
+.msg-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: 24rpx;
+}
+
+.msg-row.mine {
+    justify-content: flex-end;
+}
+
+.avatar {
+    width: 60rpx;
+    height: 60rpx;
+    margin-right: 14rpx;
+    border-radius: 16rpx;
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 24rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bubble-wrap {
+    max-width: 78%;
+}
+
+.bubble {
+    display: block;
+    padding: 18rpx 22rpx;
+    border-radius: 18rpx 18rpx 18rpx 6rpx;
+    background: #ffffff;
+    font-size: 25rpx;
+    line-height: 1.7;
+    color: #2a4140;
+    word-break: break-all;
+    /* AI 回答按段落换行，避免出现字面 \n 或整段挤在一起 */
+    white-space: pre-wrap;
+}
+
+.msg-row.mine .bubble {
+    border-radius: 18rpx 18rpx 6rpx 18rpx;
+    background: #0b6b68;
+    color: #ffffff;
+}
+
+.quick-area {
+    padding: 12rpx 24rpx 4rpx;
+}
+
+.quick-title {
+    display: block;
+    font-size: 21rpx;
+    color: #93a1a0;
+}
+
+.quick-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 10rpx;
+}
+
+.quick-chip {
+    padding: 12rpx 18rpx;
+    margin: 0 12rpx 12rpx 0;
+    border-radius: 999rpx;
+    background: #e7f1f0;
+    color: #0b6b68;
+    font-size: 21rpx;
+}
+
+.source-text {
+    display: block;
+    padding: 0 24rpx;
+    font-size: 19rpx;
+    color: #9aa8a6;
+    text-align: center;
+}
+
+.input-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 16rpx 24rpx;
+    background: #ffffff;
+    border-top: 2rpx solid #e3ebea;
+}
+
+.msg-input {
+    flex: 1;
+    min-width: 0;
+    height: 80rpx;
+    padding: 0 20rpx;
+    border-radius: 14rpx;
+    background: #f5f9f8;
+    font-size: 25rpx;
+    color: #203936;
+}
+
+.send-btn {
+    margin-left: 14rpx;
+    padding: 0 28rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    border-radius: 14rpx;
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 25rpx;
+    flex-shrink: 0;
+}
+
+.send-btn.sending {
+    background: #8a9998;
+}

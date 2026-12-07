@@ -1,0 +1,44 @@
+<view class="page greeting">
+    <view class="card intro-card">
+        <text class="intro-title">我的打招呼语</text>
+        <text class="intro-desc">投递职位时，这句话会作为第一条消息自动发给企业。写清楚你的方向和优势，更容易得到回复。</text>
+    </view>
+
+    <block wx:if="{{loggedIn}}">
+        <view class="card editor-card">
+            <view class="card-head">
+                <text class="card-label">编辑内容</text>
+                <text class="counter">{{count}}/{{limit}}</text>
+            </view>
+            <textarea class="greeting-input" value="{{greeting}}" maxlength="{{limit}}" placeholder="写一句自我介绍吧…" bindinput="onGreetingInput" />
+            <text class="var-hint">点击插入变量，投递时会自动替换</text>
+            <view class="var-row">
+                <view class="var-chip" wx:for="{{variables}}" wx:key="key" data-value="{{item.value}}" bindtap="insertVar">{{item.value}}</view>
+            </view>
+        </view>
+
+        <view class="card preview-card">
+            <text class="card-label">效果预览</text>
+            <text class="preview-job">示例职位：OpenHarmony 系统框架工程师 · 深开鸿</text>
+            <view class="bubble">{{preview}}</view>
+            <text class="preview-note">实际发送时会替换成你投递的职位信息</text>
+        </view>
+
+        <view class="primary-btn" bindtap="save">保存</view>
+        <view class="reset-btn" bindtap="resetDefault">恢复默认文案</view>
+        <text class="foot-hint">打招呼语按账号保存在当前设备，投递后可在「消息」里继续沟通。</text>
+    </block>
+
+    <block wx:else>
+        <view class="card login-card">
+            <text class="login-title">登录后编辑打招呼语</text>
+            <text class="login-desc">打招呼语与你的账号绑定，登录后才能保存和使用。</text>
+            <view class="primary-btn" bindtap="goLogin">立即登录</view>
+        </view>
+    </block>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

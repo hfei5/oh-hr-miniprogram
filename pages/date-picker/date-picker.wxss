@@ -1,0 +1,184 @@
+.date-page {
+    padding: 24rpx 28rpx 180rpx;
+}
+
+.date-intro {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24rpx;
+}
+
+.intro-title {
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #183330;
+}
+
+.intro-desc {
+    margin-top: 10rpx;
+    font-size: 23rpx;
+    color: #8a9998;
+}
+
+.card {
+    background: #ffffff;
+    border: 2rpx solid #e8efee;
+    border-radius: 20rpx;
+    padding: 24rpx;
+}
+
+.calendar-card {
+    margin-bottom: 24rpx;
+}
+
+.calendar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4rpx 12rpx 20rpx;
+}
+
+.month-arrow {
+    width: 64rpx;
+    height: 64rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f2f7f6;
+    color: #0b6b68;
+    font-size: 40rpx;
+    line-height: 64rpx;
+}
+
+.month-text {
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #183330;
+}
+
+.week-row {
+    display: flex;
+    flex-direction: row;
+}
+
+.week-label {
+    width: 14.28%;
+    text-align: center;
+    padding: 12rpx 0;
+    font-size: 22rpx;
+    color: #8a9998;
+}
+
+.date-cell {
+    width: 13.28%;
+    margin: 2rpx 0.5%;
+    height: 76rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12rpx;
+    font-size: 25rpx;
+    color: #2c4543;
+    background: #f7faf9;
+}
+
+.cell-empty {
+    background: transparent;
+}
+
+.cell-past {
+    color: #bcc7c5;
+    background: #fbfcfc;
+}
+
+.cell-today {
+    border: 2rpx solid #0b6b68;
+    color: #0b6b68;
+}
+
+.cell-selected {
+    background: #0b6b68;
+    border: 2rpx solid #0b6b68;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.calendar-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20rpx;
+    padding: 18rpx 20rpx;
+    background: #f1f7f6;
+    border-radius: 12rpx;
+}
+
+.selected-label {
+    font-size: 24rpx;
+    color: #8a9998;
+}
+
+.selected-value {
+    font-size: 26rpx;
+    font-weight: 700;
+    color: #0b6b68;
+}
+
+.quick-card {
+    display: flex;
+    flex-direction: row;
+}
+
+.quick-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-right: 16rpx;
+    padding: 24rpx;
+    background: #ffffff;
+    border: 2rpx solid #e8efee;
+    border-radius: 18rpx;
+}
+
+.quick-item:last-child {
+    margin-right: 0;
+}
+
+.quick-title {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #183330;
+}
+
+.quick-desc {
+    margin-top: 8rpx;
+    font-size: 21rpx;
+    color: #8a9998;
+}
+
+.bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 16rpx 28rpx 28rpx;
+    background: #ffffff;
+    border-top: 2rpx solid #eef2f1;
+    z-index: 100;
+}
+
+.confirm-btn {
+    height: 88rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 88rpx;
+    box-sizing: border-box;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 27rpx;
+    font-weight: 600;
+}

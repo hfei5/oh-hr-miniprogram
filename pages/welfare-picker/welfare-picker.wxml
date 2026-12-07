@@ -1,0 +1,27 @@
+<view class="welfare-page">
+    <view class="welfare-intro">
+        <text class="intro-title">选择福利标签</text>
+        <text class="intro-desc">可多选，点一下选中，再点一下取消</text>
+    </view>
+
+    <view class="welfare-count" wx:if="{{selectedCount > 0}}">已选 {{selectedCount}} 项</view>
+
+    <view class="welfare-grid">
+        <view class="welfare-chip {{item.itemClass}}" wx:for="{{options}}" wx:key="value" data-value="{{item.value}}" bindtap="toggleWelfare">
+            <text class="chip-label">{{item.label}}</text>
+            <text class="chip-check" wx:if="{{item.selected}}">✓</text>
+        </view>
+    </view>
+
+    <view class="welfare-empty" wx:if="{{options.length === 0}}">暂无福利选项</view>
+</view>
+
+<!-- 底部确定栏：固定定位，页面原生滚动 -->
+<view class="welfare-footer">
+    <view class="confirm-btn" bindtap="confirmWelfare">{{confirmText}}</view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

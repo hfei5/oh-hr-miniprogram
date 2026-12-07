@@ -1,0 +1,29 @@
+<view class="page about">
+    <view class="about-hero">
+        <view class="about-mark">鸿</view>
+        <text class="about-brand">鸿云人才</text>
+        <text class="about-slogan">连接开源鸿蒙的技术人与好机会</text>
+    </view>
+
+    <view class="card about-card">
+        <text class="card-title">我们是谁</text>
+        <text class="about-paragraph">鸿云人才是一个面向开源鸿蒙生态的人才平台。开发者可以浏览岗位、按技术方向选岗、投递简历；企业可以发布职位、管理候选人、邀请面试。</text>
+    </view>
+
+    <view class="card about-card">
+        <text class="card-title">账号与隐私</text>
+        <text class="about-paragraph">支持手机号与微信登录，身份在注册时确定，注册后不可随意切换。职位与企业信息公开共享，个人投递、收藏与消息仅本人可见。</text>
+    </view>
+
+    <view class="card about-card">
+        <text class="card-title">使用提示</text>
+        <text class="about-paragraph">求职者可在「我的」里编辑简历、选择技能方向与设置消息通知；招聘者可在工作台发布职位、筛选候选人并查看招聘数据。</text>
+    </view>
+
+    <view class="foot-note">鸿云人才 · 让技术有方向，让人才有舞台</view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

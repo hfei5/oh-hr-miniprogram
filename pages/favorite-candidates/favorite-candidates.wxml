@@ -1,0 +1,40 @@
+<view class="page favorite-page">
+    <view class="intro">
+        <text class="intro-title">收藏的候选人</text>
+        <text class="intro-desc">已收藏 {{items.length}} 位候选人，可随时查看简历与继续沟通</text>
+    </view>
+
+    <view class="card empty-card" wx:if="{{empty}}">
+        <text class="empty-icon">☆</text>
+        <text class="empty-text">{{emptyText}}</text>
+        <view class="outline-btn" wx:if="{{isRecruiter}}" bindtap="goCandidates">去候选人管理</view>
+    </view>
+
+    <view class="card candidate-card" wx:for="{{items}}" wx:key="applicantId">
+        <view class="candidate-head" data-appid="{{item.appId}}" bindtap="openResume">
+            <view class="candidate-avatar">{{item.avatarText}}</view>
+            <view class="candidate-main">
+                <view class="name-line">
+                    <text class="candidate-name">{{item.name}}</text>
+                    <text class="match-badge {{item.matchLevelClass}}" wx:if="{{item.showMatch}}">{{item.matchScoreText}} · {{item.matchLevelText}}</text>
+                </view>
+                <text class="candidate-job">{{item.jobText}}</text>
+                <text class="candidate-meta">{{item.metaText}}</text>
+            </view>
+        </view>
+        <text class="match-reason" wx:if="{{item.showMatch && item.matchReasonText}}">匹配依据：{{item.matchReasonText}}</text>
+        <view class="skill-tags" wx:if="{{item.showSkills}}">
+            <text class="skill-tag" wx:for="{{item.skills}}" wx:for-item="skill" wx:key="*this">{{skill}}</text>
+        </view>
+        <view class="candidate-actions">
+            <view class="candidate-btn primary" data-appid="{{item.appId}}" bindtap="openResume">查看简历</view>
+            <view class="candidate-btn" data-id="{{item.applicantId}}" data-name="{{item.name}}" bindtap="chat">打招呼</view>
+            <view class="candidate-btn muted" data-id="{{item.applicantId}}" bindtap="removeFavorite">取消收藏</view>
+        </view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

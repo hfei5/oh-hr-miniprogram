@@ -1,0 +1,61 @@
+.about {
+    padding-top: 40rpx;
+}
+
+.about-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40rpx 0 56rpx;
+}
+
+.about-mark {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 32rpx;
+    background: linear-gradient(135deg, #0b6b68, #23a29c);
+    color: #ffffff;
+    font-size: 56rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-brand {
+    margin-top: 24rpx;
+    font-size: 38rpx;
+    font-weight: 700;
+}
+
+.about-slogan {
+    margin-top: 10rpx;
+    font-size: 23rpx;
+    color: #8a9998;
+}
+
+.about-card {
+    margin-bottom: 16rpx;
+    padding: 28rpx;
+}
+
+.card-title {
+    font-size: 27rpx;
+    font-weight: 700;
+    color: #183330;
+}
+
+.about-paragraph {
+    display: block;
+    margin-top: 16rpx;
+    color: #536966;
+    font-size: 24rpx;
+    line-height: 1.8;
+}
+
+.foot-note {
+    text-align: center;
+    color: #b0bcba;
+    font-size: 21rpx;
+    margin-top: 48rpx;
+}

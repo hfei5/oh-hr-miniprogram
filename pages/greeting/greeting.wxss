@@ -1,0 +1,146 @@
+.greeting {
+    padding: 24rpx 0 60rpx;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 20rpx;
+    padding: 30rpx;
+    margin-bottom: 20rpx;
+    box-shadow: 0 4rpx 18rpx rgba(18, 74, 72, 0.04);
+}
+
+.intro-title {
+    display: block;
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #142c2b;
+}
+
+.intro-desc {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 24rpx;
+    line-height: 1.75;
+    color: #6d8482;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-label {
+    font-size: 27rpx;
+    font-weight: 700;
+    color: #142c2b;
+}
+
+.counter {
+    font-size: 22rpx;
+    color: #9aaba9;
+}
+
+.greeting-input {
+    width: 100%;
+    box-sizing: border-box;
+    height: 220rpx;
+    margin-top: 20rpx;
+    padding: 22rpx;
+    border-radius: 16rpx;
+    background: #f4f8f7;
+    border: 2rpx solid #e3ebea;
+    font-size: 26rpx;
+    line-height: 1.7;
+    color: #203936;
+}
+
+.var-hint {
+    display: block;
+    margin-top: 22rpx;
+    font-size: 22rpx;
+    color: #93a2a0;
+}
+
+.var-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 14rpx;
+}
+
+.var-chip {
+    padding: 10rpx 20rpx;
+    margin: 0 12rpx 12rpx 0;
+    border-radius: 999rpx;
+    background: #e7f1f0;
+    color: #0b6b68;
+    font-size: 23rpx;
+}
+
+.preview-job {
+    display: block;
+    margin-top: 18rpx;
+    font-size: 22rpx;
+    color: #93a2a0;
+}
+
+.bubble {
+    margin-top: 16rpx;
+    padding: 24rpx;
+    border-radius: 6rpx 20rpx 20rpx 20rpx;
+    background: #e7f1f0;
+    color: #254340;
+    font-size: 26rpx;
+    line-height: 1.7;
+}
+
+.preview-note {
+    display: block;
+    margin-top: 16rpx;
+    font-size: 21rpx;
+    color: #9aaba9;
+}
+
+.primary-btn {
+    margin-top: 16rpx;
+    padding: 24rpx 0;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 28rpx;
+    font-weight: 600;
+    text-align: center;
+}
+
+.reset-btn {
+    margin-top: 20rpx;
+    padding: 18rpx 0;
+    text-align: center;
+    color: #0b6b68;
+    font-size: 25rpx;
+}
+
+.foot-hint {
+    display: block;
+    margin-top: 24rpx;
+    text-align: center;
+    font-size: 21rpx;
+    line-height: 1.6;
+    color: #a6b5b3;
+}
+
+.login-title {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #142c2b;
+}
+
+.login-desc {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 24rpx;
+    line-height: 1.7;
+    color: #6d8482;
+}

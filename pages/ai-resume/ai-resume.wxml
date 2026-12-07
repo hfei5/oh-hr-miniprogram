@@ -1,0 +1,101 @@
+<view class="page ai-page">
+    <view class="login-prompt card" wx:if="{{!loggedIn}}">
+        <text class="prompt-title">登录后获取简历优化建议</text>
+        <text class="prompt-desc">会根据你的简历内容给出可执行的改进建议，不需要联网或填写 API Key。</text>
+        <view class="primary-btn" bindtap="goLogin">立即登录</view>
+    </view>
+
+    <view class="role-prompt card" wx:if="{{loggedIn && !isSeeker}}">
+        <text class="prompt-title">简历优化仅对求职者开放</text>
+        <text class="prompt-desc">招聘者账号可以在「待处理投递」里查看候选人与职位的匹配度。</text>
+        <view class="outline-btn" bindtap="goJobs">返回职位管理</view>
+    </view>
+
+    <block wx:if="{{showReport}}">
+        <view class="card score-card">
+            <view class="score-head">
+                <view>
+                    <text class="score-label">简历诊断得分</text>
+                    <text class="score-value">{{percentText}}</text>
+                </view>
+                <text class="level-tag {{levelClass}}">{{levelText}}</text>
+            </view>
+            <view class="progress-track">
+                <view class="progress-fill" style="width:{{percent}}%"></view>
+            </view>
+            <text class="score-tip">共发现 {{issueCount}} 项可优化内容，下面按优先级列出</text>
+        </view>
+
+        <view class="card" wx:if="{{showAiReport}}">
+            <text class="card-title">AI 深度诊断</text>
+            <text class="ai-source">{{aiSourceText}}</text>
+            <view class="ai-summary-box" wx:if="{{aiSummary}}">
+                <text class="ai-summary">{{aiSummary}}</text>
+            </view>
+            <block wx:if="{{showAiHighlights}}">
+                <text class="ai-sub-title">核心亮点</text>
+                <view class="ai-line" wx:for="{{aiHighlights}}" wx:key="*this">
+                    <text class="ai-dot">•</text>
+                    <text class="ai-line-text">{{item}}</text>
+                </view>
+            </block>
+            <block wx:if="{{showAiSkills}}">
+                <text class="ai-sub-title">建议补充技能</text>
+                <view class="check-row">
+                    <text class="ai-skill" wx:for="{{aiSkills}}" wx:key="*this">{{item}}</text>
+                </view>
+            </block>
+            <block wx:if="{{aiActions.length > 0}}">
+                <text class="ai-sub-title">优先改进动作</text>
+                <view class="ai-line" wx:for="{{aiActions}}" wx:key="*this">
+                    <text class="ai-dot">•</text>
+                    <text class="ai-line-text">{{item}}</text>
+                </view>
+            </block>
+            <view class="ai-intro-box" wx:if="{{showAiIntro}}">
+                <text class="ai-sub-title">自我评价草稿</text>
+                <text class="ai-intro">{{aiIntro}}</text>
+                <view class="outline-btn mini-btn" bindtap="applyAiIntro">采用这段自我评价</view>
+            </view>
+            <view class="primary-btn mini-btn ai-save-btn" bindtap="saveAiResult">保存 AI 优化到简历</view>
+            <text class="ai-save-hint">会把上面建议的技能与自评草稿写入简历，姓名、联系方式和经历保持不变</text>
+        </view>
+
+        <view class="card">
+            <text class="card-title">检查清单</text>
+            <view class="check-row">
+                <text class="{{item.className}}" wx:for="{{checks}}" wx:key="label">{{item.stateText}} {{item.label}}</text>
+            </view>
+        </view>
+
+        <view class="card" wx:if="{{issueCount > 0}}">
+            <text class="card-title">待改进项</text>
+            <view class="issue-item" wx:for="{{issues}}" wx:key="label">
+                <text class="issue-title">{{item.label}}</text>
+                <text class="issue-detail">{{item.detail}}</text>
+                <text class="issue-tip">{{item.suggestion}}</text>
+            </view>
+        </view>
+
+        <view class="card" wx:if="{{suggestions.length > 0}}">
+            <text class="card-title">智能建议</text>
+            <view class="suggest-item" wx:for="{{suggestions}}" wx:key="title">
+                <text class="suggest-title">{{item.title}}</text>
+                <text class="suggest-detail">{{item.detail}}</text>
+            </view>
+        </view>
+
+        <view class="primary-btn ai-btn" bindtap="deepAnalyze">{{aiBtnText}}</view>
+        <text class="ai-hint">调用 WorkBuddy 免密钥大模型，手机号与邮箱会自动脱敏后再发送。网络或额度异常时自动回退本地建议。</text>
+        <view class="primary-btn save-btn" bindtap="optimize">一键优化简历</view>
+        <text class="optimized-text" wx:if="{{optimizedText}}">{{optimizedText}}</text>
+        <view class="outline-btn back-btn" bindtap="goResume">返回简历中心</view>
+        <view class="outline-btn back-btn" bindtap="goAssistant">打开 AI 求职助手</view>
+        <text class="foot-hint">说明：检查清单与快捷优化来自本地规则引擎，无需联网；「AI 深度诊断」使用 WorkBuddy 云服务大模型，不需要你自己申请 API Key。</text>
+    </block>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

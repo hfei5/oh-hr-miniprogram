@@ -1,0 +1,157 @@
+page {
+    min-height: 100%;
+    background: #f5f8f8;
+    color: #162b2a;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+view,
+text,
+input,
+textarea {
+    box-sizing: border-box;
+    /* 真机上 flex 容器里的 input 默认 min-width 会把它压扁，统一归零 */
+    min-width: 0;
+}
+
+button {
+    border-radius: 12rpx;
+}
+
+.page {
+    padding: 24rpx 28rpx 48rpx;
+}
+
+/* 自绘底部导航：按身份显示不同条目，预览/真机一致 */
+.tab-page {
+    padding-bottom: 188rpx;
+}
+
+.cust-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    /* 真机截图：原 104rpx 把图标和文字挤在一起，白栏加高容纳完整布局 */
+    height: 132rpx;
+    padding-bottom: env(safe-area-inset-bottom);
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    background: #ffffff;
+    border-top: 2rpx solid #eef2f1;
+    box-shadow: 0 -6rpx 24rpx rgba(18, 74, 72, 0.06);
+}
+
+.cust-tabbar-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* 顶部固定留白 + 图标 + 间距 + 文字，文字位置比旧版明显靠下 */
+    justify-content: flex-start;
+    padding-top: 20rpx;
+}
+
+.cust-tabbar-icon {
+    /* 素材有透明留白，真机可见图形约为显示尺寸的 3/4 */
+    width: 40rpx;
+    height: 40rpx;
+    flex-shrink: 0;
+}
+
+.cust-tabbar-text {
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    color: #5e7471;
+    line-height: 1.25;
+}
+
+.cust-tabbar-text.on {
+    color: #0b6b68;
+    font-weight: 600;
+}
+
+.section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 36rpx 0 18rpx;
+}
+
+.section-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #162b2a;
+}
+
+.section-sub {
+    color: #8a9998;
+    font-size: 22rpx;
+}
+
+.section-more {
+    color: #0b6b68;
+    font-size: 24rpx;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 20rpx;
+    padding: 26rpx;
+    box-shadow: 0 6rpx 24rpx rgba(18, 74, 72, 0.05);
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80rpx 40rpx;
+    color: #93a1a0;
+    font-size: 26rpx;
+}
+
+.empty-state .empty-icon {
+    font-size: 68rpx;
+    color: #b8cfcd;
+    margin-bottom: 16rpx;
+}
+
+.primary-btn {
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 28rpx;
+    border-radius: 999rpx;
+}
+
+.primary-btn::after {
+    border: none;
+}
+
+/* 全局轻提示：居中显示后自动消失，不占用页面顶部、不拦截点击 */
+.global-toast-mask {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.global-toast-box {
+    max-width: 70%;
+    padding: 24rpx 36rpx;
+    border-radius: 16rpx;
+    background: rgba(18, 44, 42, 0.92);
+    color: #ffffff;
+    font-size: 28rpx;
+    line-height: 1.6;
+    text-align: center;
+    box-shadow: 0 8rpx 32rpx rgba(9, 40, 38, 0.2);
+}
+

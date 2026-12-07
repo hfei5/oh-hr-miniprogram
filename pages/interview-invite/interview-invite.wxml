@@ -1,0 +1,91 @@
+<view class="page invite-page">
+    <view class="login-prompt card" wx:if="{{!valid}}">
+        <text class="prompt-title">暂时无法发起面试邀请</text>
+        <text class="prompt-desc">{{errorText}}</text>
+        <view class="outline-btn" wx:if="{{!loggedIn}}" bindtap="goLogin">去登录</view>
+        <view class="outline-btn" bindtap="goBack">返回</view>
+    </view>
+
+    <block wx:if="{{valid}}">
+        <view class="card job-card">
+            <view class="job-head">
+                <text class="job-title">{{jobTitle}}</text>
+                <text class="job-salary">{{salary}}</text>
+            </view>
+            <text class="job-meta">{{company}} · {{appliedText}}</text>
+        </view>
+
+        <view class="card candidate-card">
+            <view class="candidate-head">
+                <text class="card-title">候选人</text>
+                <text class="resume-percent">{{resumePercentText}}</text>
+            </view>
+            <text class="candidate-name">{{candidateName}}</text>
+            <text class="candidate-intent">{{candidateIntent}}</text>
+            <text class="candidate-contact" wx:if="{{candidateContact}}">{{candidateContact}}</text>
+            <text class="candidate-skills" wx:if="{{showCandidateSkills}}">技能：{{candidateSkills}}</text>
+            <text class="candidate-link" bindtap="goProgress">查看完整简历与投递进度 →</text>
+        </view>
+
+        <view class="card form-card">
+            <text class="card-title">面试安排</text>
+
+            <view class="form-row">
+                <text class="field-label">面试日期</text>
+                <picker mode="date" value="{{date}}" start="{{startDate}}" bindchange="onDateChange">
+                    <view class="picker-value">{{date}}</view>
+                </picker>
+            </view>
+
+            <view class="form-row">
+                <text class="field-label">面试时间</text>
+                <picker mode="time" value="{{time}}" bindchange="onTimeChange">
+                    <view class="picker-value">{{time}}</view>
+                </picker>
+            </view>
+
+            <view class="form-field">
+                <text class="field-label">面试形式</text>
+                <view class="mode-row">
+                    <view class="{{item.className}}" wx:for="{{modeOptions}}" wx:key="key" data-key="{{item.key}}" bindtap="chooseMode">{{item.text}}</view>
+                </view>
+            </view>
+
+            <view class="form-field">
+                <text class="field-label">地点 / 会议链接</text>
+                <textarea class="place-input" value="{{place}}" maxlength="200" auto-height placeholder="如：腾讯会议 882-336-105，或公司地址" bindinput="onPlaceInput" />
+                <view class="location-row">
+                    <view class="location-btn" bindtap="chooseLocation">地图选点</view>
+                    <view class="location-clear" wx:if="{{hasLocation}}" bindtap="clearLocation">清除位置</view>
+                </view>
+                <text class="location-picked" wx:if="{{locationName}}">已选位置：{{locationName}}</text>
+                <text class="location-hint" wx:if="{{!hasLocation}}">线下面试可点「地图选点」，候选人将能一键导航到达</text>
+            </view>
+
+            <view class="form-field">
+                <text class="field-label">联系人</text>
+                <input class="field-input" value="{{contact}}" placeholder="如：HR 李女士" bindinput="onContactInput" />
+            </view>
+
+            <view class="form-field">
+                <text class="field-label">给候选人的备注</text>
+                <textarea class="note-input" value="{{note}}" maxlength="300" placeholder="如：请准备项目经历，面试约 45 分钟" bindinput="onNoteInput" />
+            </view>
+        </view>
+
+        <view class="preview-toggle" bindtap="togglePreview">{{previewToggleText}}</view>
+        <view class="card preview-card" wx:if="{{showPreview}}">
+            <text class="card-title">候选人将收到的内容</text>
+            <text class="preview-text">{{previewText}}</text>
+            <text class="preview-note">同时会在「消息」里给候选人发一条面试邀请通知</text>
+        </view>
+
+        <view class="primary-btn submit-btn" bindtap="submit">发送面试邀请</view>
+        <text class="foot-hint">发送后候选人可在「面试日程」接受或婉拒，结果会同步到你这边。</text>
+    </block>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

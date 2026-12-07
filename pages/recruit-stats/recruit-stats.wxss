@@ -1,0 +1,153 @@
+.stats-page .card {
+    margin-bottom: 20rpx;
+}
+
+.login-prompt,
+.role-prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60rpx 36rpx;
+}
+
+.prompt-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    margin-bottom: 16rpx;
+}
+
+.prompt-desc {
+    font-size: 24rpx;
+    color: #6f807e;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.prompt-btn {
+    margin-top: 28rpx;
+    padding: 16rpx 48rpx;
+    background: #0b6b68;
+    color: #fff;
+    border-radius: 999rpx;
+    font-size: 26rpx;
+}
+
+.stats-hero {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-eyebrow {
+    font-size: 20rpx;
+    letter-spacing: 3rpx;
+    color: #0b6b68;
+    font-weight: 700;
+}
+
+.hero-title {
+    margin-top: 10rpx;
+    font-size: 38rpx;
+    font-weight: 800;
+}
+
+.hero-summary {
+    margin-top: 14rpx;
+    font-size: 23rpx;
+    color: #6f807e;
+    line-height: 1.6;
+}
+
+.hero-conversion {
+    margin-top: 10rpx;
+    font-size: 26rpx;
+    color: #0b6b68;
+    font-weight: 700;
+}
+
+.funnel-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 20rpx;
+}
+
+.funnel-label {
+    width: 72rpx;
+    font-size: 23rpx;
+    color: #4a5d5b;
+    flex-shrink: 0;
+}
+
+.funnel-track {
+    flex: 1;
+    height: 26rpx;
+    border-radius: 8rpx;
+    background: #f0f4f3;
+    overflow: hidden;
+    margin: 0 14rpx;
+}
+
+.funnel-bar {
+    height: 100%;
+    border-radius: 8rpx;
+}
+
+.funnel-value {
+    width: 60rpx;
+    font-size: 23rpx;
+    font-weight: 600;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.funnel-rate {
+    width: 90rpx;
+    font-size: 20rpx;
+    color: #93a1a0;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.compare-head {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18rpx;
+}
+
+.compare-title {
+    font-size: 26rpx;
+    font-weight: 600;
+    flex: 1;
+}
+
+.compare-rate {
+    font-size: 20rpx;
+    color: #0b6b68;
+    flex-shrink: 0;
+}
+
+.compare-metrics {
+    display: flex;
+    flex-direction: row;
+}
+
+.metric {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.metric-value {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #0b6b68;
+}
+
+.metric-label {
+    margin-top: 4rpx;
+    font-size: 20rpx;
+    color: #93a1a0;
+}

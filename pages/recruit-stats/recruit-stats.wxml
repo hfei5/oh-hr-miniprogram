@@ -1,0 +1,69 @@
+<view class="page stats-page">
+    <view class="login-prompt card" wx:if="{{!loggedIn}}">
+        <text class="prompt-title">请先登录</text>
+        <text class="prompt-desc">招聘数据统计需要招聘者账号。</text>
+        <view class="prompt-btn" bindtap="goLogin">去登录</view>
+    </view>
+
+    <view class="role-prompt card" wx:if="{{loggedIn && !isRecruiter}}">
+        <text class="prompt-title">身份不匹配</text>
+        <text class="prompt-desc">{{roleBlockText}}</text>
+    </view>
+
+    <block wx:if="{{loggedIn && isRecruiter}}">
+        <view class="stats-hero card">
+            <text class="hero-eyebrow">ANALYTICS</text>
+            <text class="hero-title">招聘数据统计</text>
+            <text class="hero-summary">{{summaryText}}</text>
+            <text class="hero-conversion">{{conversionText}}</text>
+        </view>
+
+        <view class="section-head">
+            <text class="section-title">招聘漏斗</text>
+            <text class="section-sub">曝光 → 浏览 → 沟通 → 投递 → 面试 → 录用</text>
+        </view>
+        <view class="funnel-card card">
+            <view class="funnel-row" wx:for="{{funnel}}" wx:key="key">
+                <text class="funnel-label">{{item.label}}</text>
+                <view class="funnel-track">
+                    <view class="funnel-bar" style="width: {{item.widthPercent}}%; background: {{item.color}}"></view>
+                </view>
+                <text class="funnel-value">{{item.value}}</text>
+                <text class="funnel-rate">{{item.rateText}}</text>
+            </view>
+        </view>
+
+        <view class="section-head">
+            <text class="section-title">各职位效果对比</text>
+        </view>
+        <view class="compare-card card" wx:for="{{jobCompare}}" wx:key="id" data-id="{{item.id}}" bindtap="goJob">
+            <view class="compare-head">
+                <text class="compare-title">{{item.title}}</text>
+                <text class="compare-rate">投递率 {{item.rateText}}</text>
+            </view>
+            <view class="compare-metrics">
+                <view class="metric">
+                    <text class="metric-value">{{item.exposure}}</text>
+                    <text class="metric-label">曝光</text>
+                </view>
+                <view class="metric">
+                    <text class="metric-value">{{item.views}}</text>
+                    <text class="metric-label">浏览</text>
+                </view>
+                <view class="metric">
+                    <text class="metric-value">{{item.applications}}</text>
+                    <text class="metric-label">投递</text>
+                </view>
+            </view>
+        </view>
+        <view class="empty-state" wx:if="{{jobCompare.length === 0}}">
+            <text class="empty-icon">○</text>
+            <text>发布职位后即可查看效果数据</text>
+        </view>
+    </block>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

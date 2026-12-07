@@ -1,0 +1,47 @@
+<view class="page company" wx:if="{{company}}">
+    <view class="card company-head">
+        <image class="company-logo company-logo-img" wx:if="{{companyHasLogo}}" src="{{companyLogoUrl}}" mode="aspectFill"></image>
+        <view class="company-logo" wx:else>{{companyLogoText}}</view>
+        <text class="company-name">{{company.name}}</text>
+        <view wx:if="{{showProfile}}">
+            <text class="company-industry">{{company.industry}}</text>
+            <view class="company-tags">
+                <text class="company-tag">{{company.scale}}</text>
+                <text class="company-tag">{{company.city}}</text>
+                <text class="company-tag">来源：{{company.source}}</text>
+            </view>
+            <text class="company-desc">{{company.desc}}</text>
+        </view>
+        <text class="profile-hidden-tip" wx:else>该企业资料未对外展示</text>
+        <view class="contact-btn" wx:if="{{canContact}}" bindtap="contact">发送消息</view>
+        <text class="company-report" bindtap="reportCompany">举报企业</text>
+    </view>
+
+    <view class="section-head">
+        <view>
+            <text class="section-title">在招职位</text>
+            <text class="section-sub">共 {{jobs.length}} 个职位</text>
+        </view>
+    </view>
+
+    <view class="job-card card" wx:for="{{jobs}}" wx:key="id" data-id="{{item.id}}" bindtap="goJob">
+        <view class="job-card-head">
+            <text class="job-title">{{item.title}}</text>
+            <text class="job-salary">{{item.salary}}</text>
+        </view>
+        <text class="job-meta">{{item.city}} · {{item.education}} · {{item.experience}}</text>
+        <view class="job-tags">
+            <text class="job-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+        </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{jobs.length === 0}}">
+        <text class="empty-icon">○</text>
+        <text>该企业暂无在招职位</text>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

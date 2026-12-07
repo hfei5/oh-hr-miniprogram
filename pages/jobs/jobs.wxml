@@ -1,0 +1,157 @@
+<view class="page jobs tab-page">
+    <!-- 招聘者：职位管理，可编辑 / 下架 / 重新上架 -->
+    <block wx:if="{{isRecruiter}}">
+        <view class="manage-intro">
+            <text class="intro-title">职位管理</text>
+            <text class="intro-desc">{{summaryText}}</text>
+        </view>
+
+        <view class="manage-post-btn" bindtap="goPostJob">＋ 发布新职位</view>
+
+        <scroll-view class="filter-scroll" scroll-x enable-flex>
+            <view class="filter-chip small {{item.chipClass}}" wx:for="{{statusTabs}}" wx:key="key" data-key="{{item.key}}" bindtap="setStatusTab">{{item.text}}</view>
+        </scroll-view>
+
+        <view class="card manage-card" wx:for="{{myJobs}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+            <view class="manage-head">
+                <text class="manage-title">{{item.title}}</text>
+                <text class="manage-salary">{{item.salary}}</text>
+            </view>
+            <view class="manage-status-row">
+                <text class="manage-badge {{item.statusClass}}">{{item.statusText}}</text>
+                <text class="manage-applicant">{{item.applicantText}}</text>
+            </view>
+            <text class="manage-meta">{{item.metaText}}</text>
+            <view class="manage-stats">
+                <text class="manage-stat">曝光 {{item.exposureText}}</text>
+                <text class="manage-stat">浏览 {{item.viewsText}}</text>
+                <text class="manage-stat">投递 {{item.applicationsText}}</text>
+            </view>
+            <view class="manage-warn" wx:if="{{item.showWarn}}">{{item.warnText}}</view>
+            <view class="job-tags">
+                <text class="job-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+            </view>
+            <view class="manage-actions">
+                <view class="manage-btn primary-manage-btn" data-id="{{item.id}}" data-action="edit" catchtap="handleJobAction">编辑</view>
+                <view class="manage-btn" data-id="{{item.id}}" data-action="toggle" catchtap="handleJobAction">{{item.toggleText}}</view>
+                <view class="manage-btn" data-id="{{item.id}}" data-action="refresh" catchtap="handleJobAction">刷新</view>
+                <view class="manage-btn" data-id="{{item.id}}" data-action="copy" catchtap="handleJobAction">复制</view>
+                <view class="manage-btn" data-id="{{item.id}}" data-action="applications" catchtap="handleJobAction">查看投递</view>
+                <view class="manage-btn danger-manage-btn" data-id="{{item.id}}" data-action="delete" catchtap="handleJobAction">删除</view>
+            </view>
+        </view>
+
+        <view class="empty-state" wx:if="{{myJobsEmpty}}">
+            <text class="empty-icon">○</text>
+            <text>{{statusEmptyText}}</text>
+            <text class="empty-tip" bindtap="goPostJob">去发布第一个职位 →</text>
+        </view>
+    </block>
+
+    <!-- 求职者：找职位 -->
+    <block wx:if="{{!isRecruiter}}">
+        <view class="ai-entry" bindtap="goJobMatch">
+            <view class="ai-entry-icon">AI</view>
+            <view class="ai-entry-main">
+                <text class="ai-entry-title">智能匹配岗位</text>
+                <text class="ai-entry-desc">按简历匹配度排序，优先看更适合你的机会</text>
+            </view>
+            <text class="ai-entry-arrow">›</text>
+        </view>
+
+        <view class="search-bar" bindtap="goSearch">
+            <text class="search-icon">⌕</text>
+            <text class="search-placeholder">{{searchPlaceholder}}</text>
+            <view class="search-button">搜索</view>
+        </view>
+
+        <!-- 按技能方向推荐：从首页迁到找职位，求职者在这里挑岗位更顺手 -->
+        <view class="card skill-recommend" wx:if="{{showSkillRecommend}}">
+            <view class="sr-head">
+                <text class="sr-title">按你的技能方向推荐</text>
+                <text class="sr-more" bindtap="goMySkills">管理方向 ›</text>
+            </view>
+            <text class="sr-skill">{{skillText}}</text>
+            <view class="sr-row" wx:for="{{recommendItems}}" wx:key="id" data-id="{{item.id}}" bindtap="goRecommendJob">
+                <view class="sr-main">
+                    <text class="sr-job">{{item.title}}</text>
+                    <text class="sr-meta">{{item.metaText}}</text>
+                    <text class="sr-match">{{item.matchText}}</text>
+                </view>
+                <text class="sr-salary">{{item.salary}}</text>
+            </view>
+        </view>
+
+        <view class="type-lock-bar" wx:if="{{typeLocked}}">
+            <text class="type-lock-icon">🔒</text>
+            <text class="type-lock-text">{{typeLockText}}</text>
+            <text class="type-lock-tip">点底部「找职位」可看全部</text>
+        </view>
+        <scroll-view class="filter-scroll" scroll-x enable-flex wx:else>
+            <view class="filter-chip {{item.chipClass}}" wx:for="{{types}}" wx:key="key" data-key="{{item.key}}" bindtap="setType">{{item.text}}</view>
+        </scroll-view>
+
+        <scroll-view class="filter-scroll skill-filter" scroll-x enable-flex>
+            <view class="filter-chip small {{item.chipClass}}" wx:for="{{skills}}" wx:key="id" data-key="{{item.id}}" bindtap="setSkill">{{item.name}}</view>
+        </scroll-view>
+
+        <view class="skill-desc-bar" wx:if="{{showSkillDesc}}">
+            <text>{{skillDescText}}</text>
+        </view>
+
+        <view class="result-head">
+            <text class="result-count">{{resultText}}</text>
+            <text class="result-tip">按发布时间排序</text>
+        </view>
+
+        <view class="job-card card" wx:for="{{jobs}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+            <view class="job-card-head">
+                <text class="job-title">{{item.title}}</text>
+                <text class="job-salary">{{item.salary}}</text>
+            </view>
+            <view class="job-card-meta">{{item.company}} · {{item.city}} · {{item.education}} · {{item.experience}}</view>
+            <view class="job-card-location" wx:if="{{item.locationText}}">
+                <text class="location-pin">📍</text>
+                <text class="location-text">{{item.locationText}}</text>
+                <text class="location-map-tag" wx:if="{{item.hasMap}}">地图</text>
+            </view>
+            <view class="job-tags">
+                <text class="job-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+            </view>
+            <view class="job-card-foot">
+                <text>{{item.skill}}</text>
+                <text>发布于 {{item.postedAt}}</text>
+            </view>
+        </view>
+
+        <view class="empty-state" wx:if="{{showEmpty}}">
+            <text class="empty-icon">○</text>
+            <text>没有找到符合条件的职位</text>
+            <text class="empty-tip">换个筛选条件试试看</text>
+        </view>
+    </block>
+
+    <view class="cust-tabbar">
+        <view class="cust-tabbar-item" wx:for="{{tabItems}}" wx:key="key" data-key="{{item.key}}" bindtap="onTabTap">
+            <image class="cust-tabbar-icon" src="{{item.iconPath}}" mode="aspectFit"></image>
+            <text class="cust-tabbar-text {{item.textClass}}">{{item.text}}</text>
+        </view>
+    </view>
+</view>
+
+<!-- 删除职位二次确认：不用 wx.showModal，预览和真机表现一致 -->
+<view class="job-confirm-mask" wx:if="{{showDeleteConfirm}}" bindtap="closeDeleteConfirm">
+    <view class="job-confirm-box" catchtap="noop">
+        <text class="job-confirm-title">删除这个职位？</text>
+        <text class="job-confirm-desc">「{{deleteJobTitle}}」删除后无法恢复。已有投递的职位不能删除，请先下架。</text>
+        <view class="job-confirm-actions">
+            <view class="job-confirm-btn" bindtap="closeDeleteConfirm">取消</view>
+            <view class="job-confirm-btn danger" bindtap="confirmDelete">确认删除</view>
+        </view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

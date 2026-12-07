@@ -1,0 +1,271 @@
+.company-page .card {
+    margin-bottom: 20rpx;
+}
+
+.login-prompt,
+.role-prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60rpx 36rpx;
+}
+
+.prompt-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    margin-bottom: 16rpx;
+}
+
+.prompt-desc {
+    font-size: 24rpx;
+    color: #6f807e;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.prompt-btn {
+    margin-top: 28rpx;
+    padding: 16rpx 48rpx;
+    background: #0b6b68;
+    color: #fff;
+    border-radius: 999rpx;
+    font-size: 26rpx;
+}
+
+.company-hero {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.hero-logo {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 24rpx;
+    background: #0b6b68;
+    color: #fff;
+    font-size: 52rpx;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 24rpx;
+    flex-shrink: 0;
+}
+
+.hero-logo-img {
+    background: #e6f2f1;
+}
+
+.logo-editor {
+    display: flex;
+    align-items: center;
+    margin-top: 16rpx;
+}
+
+.logo-editor-img {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 24rpx;
+    background: #0b6b68;
+    color: #fff;
+    font-size: 52rpx;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.logo-editor-placeholder {
+    background: #e6f2f1;
+    color: #0b6b68;
+}
+
+.logo-editor-actions {
+    display: flex;
+    flex-direction: column;
+    margin-left: 24rpx;
+}
+
+.logo-action {
+    padding: 16rpx 32rpx;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #fff;
+    font-size: 24rpx;
+    text-align: center;
+    margin-bottom: 12rpx;
+}
+
+.logo-action.ghost {
+    background: #f0f5f4;
+    color: #6d8482;
+}
+
+.form-hint {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 21rpx;
+    line-height: 1.6;
+    color: #a6b5b3;
+}
+
+.hero-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.hero-name {
+    font-size: 34rpx;
+    font-weight: 800;
+}
+
+.hero-preview {
+    margin-top: 10rpx;
+    font-size: 21rpx;
+    color: #6f807e;
+    line-height: 1.5;
+}
+
+.hero-stats {
+    margin-top: 14rpx;
+    display: flex;
+    flex-direction: row;
+}
+
+.hero-stat {
+    padding: 6rpx 14rpx;
+    margin-right: 12rpx;
+    border-radius: 8rpx;
+    background: #e7f1f0;
+    color: #0b6b68;
+    font-size: 20rpx;
+}
+
+.action-row {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 20rpx;
+}
+
+.action-btn {
+    flex: 1;
+    margin-right: 12rpx;
+    padding: 22rpx 0;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #fff;
+    font-size: 25rpx;
+    font-weight: 600;
+    text-align: center;
+}
+
+.action-btn.ghost {
+    margin-right: 0;
+    margin-left: 12rpx;
+    background: #e7f1f0;
+    color: #0b6b68;
+}
+
+.intro-text {
+    font-size: 24rpx;
+    color: #4a5d5b;
+    line-height: 1.7;
+}
+
+.card-name {
+    display: block;
+    font-size: 27rpx;
+    font-weight: 600;
+}
+
+.card-contact {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 23rpx;
+    color: #0b6b68;
+}
+
+.card-note {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 20rpx;
+    color: #a3b0ae;
+    line-height: 1.6;
+}
+
+.job-mini {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.job-mini-main {
+    display: flex;
+    flex-direction: column;
+}
+
+.job-mini-title {
+    font-size: 26rpx;
+    font-weight: 600;
+}
+
+.job-mini-meta {
+    margin-top: 8rpx;
+    font-size: 21rpx;
+    color: #93a1a0;
+}
+
+.job-mini-arrow {
+    font-size: 40rpx;
+    color: #0b6b68;
+}
+
+.form-title {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 700;
+    margin-bottom: 12rpx;
+}
+
+.form-label {
+    display: block;
+    font-size: 23rpx;
+    color: #5d6f6d;
+    margin: 20rpx 0 10rpx;
+}
+
+.form-input {
+    width: 100%;
+    height: 78rpx;
+    padding: 0 20rpx;
+    border-radius: 12rpx;
+    background: #f6f9f8;
+    border: 2rpx solid #e6eeec;
+    font-size: 24rpx;
+}
+
+.form-textarea {
+    width: 100%;
+    min-height: 160rpx;
+    padding: 18rpx 20rpx;
+    border-radius: 12rpx;
+    background: #f6f9f8;
+    border: 2rpx solid #e6eeec;
+    font-size: 24rpx;
+    line-height: 1.6;
+}
+
+.save-btn {
+    margin-top: 30rpx;
+    padding: 22rpx 0;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #fff;
+    font-size: 27rpx;
+    font-weight: 600;
+    text-align: center;
+}

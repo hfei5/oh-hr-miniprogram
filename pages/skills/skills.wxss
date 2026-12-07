@@ -1,0 +1,558 @@
+.skills {
+    padding-top: 16rpx;
+    padding-bottom: 160rpx;
+}
+
+.intro {
+    display: flex;
+    flex-direction: column;
+    padding: 12rpx 0 24rpx;
+}
+
+.intro-title {
+    font-size: 40rpx;
+    font-weight: 700;
+    color: #162b2a;
+}
+
+.intro-desc {
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    color: #8a9998;
+}
+
+.skill-tabs {
+    width: 100%;
+    white-space: nowrap;
+    margin-bottom: 24rpx;
+}
+
+.skill-tab {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    width: 150rpx;
+    padding: 18rpx 0;
+    margin-right: 14rpx;
+    border-radius: 18rpx;
+    background: #ffffff;
+    border: 2rpx solid #e8efee;
+    color: #637976;
+    font-size: 22rpx;
+}
+
+.skill-tab.active {
+    background: #0b6b68;
+    border-color: #0b6b68;
+    color: #ffffff;
+}
+
+.tab-icon {
+    width: 44rpx;
+    height: 44rpx;
+    border-radius: 12rpx;
+    color: #ffffff;
+    font-size: 22rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12rpx;
+}
+
+.skill-detail {
+    padding: 30rpx;
+}
+
+.skill-detail-head {
+    display: flex;
+    align-items: center;
+}
+
+.skill-detail-icon {
+    width: 76rpx;
+    height: 76rpx;
+    border-radius: 20rpx;
+    color: #ffffff;
+    font-size: 30rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20rpx;
+}
+
+.skill-detail-name {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 700;
+}
+
+.skill-detail-desc {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 22rpx;
+    color: #8a9998;
+}
+
+.clue-title {
+    display: block;
+    margin-top: 28rpx;
+    padding-top: 22rpx;
+    border-top: 2rpx solid #f0f3f2;
+    font-size: 24rpx;
+    font-weight: 600;
+    color: #405957;
+}
+
+.clue-list {
+    margin-top: 14rpx;
+}
+
+.clue-item {
+    display: flex;
+    align-items: center;
+    padding: 10rpx 0;
+    font-size: 24rpx;
+    color: #536966;
+}
+
+.clue-dot {
+    width: 10rpx;
+    height: 10rpx;
+    border-radius: 50%;
+    background: #18a49b;
+    margin-right: 14rpx;
+}
+
+.job-card {
+    margin-bottom: 16rpx;
+    padding: 26rpx;
+}
+
+.job-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.job-title {
+    flex: 1;
+    padding-right: 16rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.job-salary {
+    color: #c2662e;
+    font-size: 26rpx;
+    font-weight: 700;
+}
+
+.job-card-meta {
+    margin-top: 10rpx;
+    font-size: 22rpx;
+    color: #8a9998;
+}
+
+.job-tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 14rpx;
+}
+
+.job-tag {
+    padding: 6rpx 14rpx;
+    margin-right: 10rpx;
+    border-radius: 8rpx;
+    background: #eef5f4;
+    color: #0b6b68;
+    font-size: 20rpx;
+}
+
+/* 招聘者：投递管理 */
+.manage-intro {
+    display: flex;
+    flex-direction: column;
+    padding: 12rpx 0 24rpx;
+}
+
+/* 返回箭头由微信导航栏提供（navigateTo 进入），页面内不再自绘 */
+
+.intro-title {
+    font-size: 40rpx;
+    font-weight: 700;
+}
+
+.intro-desc {
+    margin-top: 10rpx;
+    font-size: 23rpx;
+    color: #8a9998;
+}
+
+.app-card {
+    padding: 26rpx 28rpx;
+    margin-bottom: 16rpx;
+}
+
+.app-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.app-title {
+    flex: 1;
+    font-size: 28rpx;
+    font-weight: 700;
+    color: #1a3533;
+    padding-right: 16rpx;
+}
+
+.app-badge {
+    padding: 6rpx 16rpx;
+    border-radius: 999rpx;
+    background: #e2f1ef;
+    color: #0b6b68;
+    font-size: 20rpx;
+}
+
+.app-badge.status-wait {
+    background: #fdf1e6;
+    color: #a2694f;
+}
+
+.app-meta {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 22rpx;
+    color: #6b817f;
+}
+
+.app-actions {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 22rpx;
+    padding-top: 20rpx;
+    border-top: 2rpx solid #f2f5f4;
+}
+
+.app-btn {
+    padding: 12rpx 20rpx;
+    margin: 0 12rpx 10rpx 0;
+    border-radius: 10rpx;
+    background: #f1f7f6;
+    border: 2rpx solid #dceae8;
+    color: #45605e;
+    font-size: 22rpx;
+}
+
+.app-btn.primary-app-btn {
+    background: #e2f1ef;
+    border-color: #c9e2df;
+    color: #0b6b68;
+    font-weight: 600;
+}
+
+.app-btn.warn-app-btn {
+    background: #fff5e8;
+    border-color: #f0d9b6;
+    color: #b26a1e;
+    font-weight: 600;
+}
+
+/* 录用 / 撤销录用确认弹层 */
+.confirm-mask {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 28, 27, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1200;
+}
+
+.confirm-dialog {
+    width: 600rpx;
+    padding: 40rpx 36rpx 32rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+    box-shadow: 0 12rpx 40rpx rgba(9, 40, 38, 0.18);
+}
+
+.confirm-title {
+    display: block;
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #142c2b;
+    text-align: center;
+}
+
+.confirm-desc {
+    display: block;
+    margin-top: 18rpx;
+    font-size: 24rpx;
+    color: #7f918f;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.confirm-actions {
+    display: flex;
+    flex-direction: row;
+    margin-top: 32rpx;
+}
+
+.confirm-btn {
+    flex: 1;
+    height: 80rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999rpx;
+    font-size: 27rpx;
+}
+
+.confirm-btn.cancel {
+    margin-right: 16rpx;
+    background: #f2f5f4;
+    color: #5c706e;
+}
+
+.confirm-btn.ok {
+    background: #0b6b68;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.app-resume {
+    display: block;
+    margin-top: 12rpx;
+    padding: 12rpx 16rpx;
+    border-radius: 10rpx;
+    background: #f6f9f8;
+    font-size: 21rpx;
+    color: #4c6663;
+    line-height: 1.5;
+}
+
+/* 候选人页增强：概览 / 头像 / 技能 */
+.manage-links {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 16rpx;
+}
+
+.fav-candidates-link {
+    padding: 12rpx 22rpx;
+    margin-left: 12rpx;
+    border-radius: 999rpx;
+    background: #edf4f3;
+    color: #0b6b68;
+    font-size: 22rpx;
+}
+
+.manage-intro {
+    position: relative;
+}
+
+.overview-card {
+    display: flex;
+    padding: 26rpx 0;
+    margin-bottom: 8rpx;
+}
+
+.overview-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.overview-item + .overview-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6rpx;
+    bottom: 6rpx;
+    width: 2rpx;
+    background: #edf2f1;
+}
+
+.overview-value {
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #0b6b68;
+}
+
+.overview-label {
+    margin-top: 8rpx;
+    font-size: 20rpx;
+    color: #8a9998;
+}
+
+.filter-scroll {
+    width: 100%;
+    white-space: nowrap;
+    margin: 20rpx 0 4rpx;
+}
+
+.filter-chip {
+    display: inline-block;
+    padding: 14rpx 30rpx;
+    margin-right: 14rpx;
+    border-radius: 999rpx;
+    background: #ffffff;
+    border: 2rpx solid #e6eeed;
+    color: #637976;
+    font-size: 26rpx;
+}
+
+.filter-chip.small {
+    padding: 10rpx 22rpx;
+    font-size: 23rpx;
+}
+
+.filter-chip.active {
+    background: #0b6b68;
+    border-color: #0b6b68;
+    color: #ffffff;
+}
+
+.chip-count {
+    margin-left: 8rpx;
+    font-size: 20rpx;
+    opacity: 0.85;
+}
+
+.app-person {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.app-avatar {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0b6b68, #23a29c);
+    color: #ffffff;
+    font-size: 28rpx;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16rpx;
+    flex-shrink: 0;
+}
+
+.app-person-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.app-name {
+    font-size: 28rpx;
+    font-weight: 700;
+    color: #1a3533;
+}
+
+.app-salary {
+    margin-top: 6rpx;
+    font-size: 21rpx;
+    color: #c05a4e;
+    font-weight: 600;
+}
+
+.app-job {
+    display: block;
+    margin-top: 16rpx;
+    font-size: 23rpx;
+    color: #405957;
+    font-weight: 600;
+}
+
+.app-badge.status-hired {
+    background: #e7f1f0;
+    color: #0b6b68;
+}
+
+.app-detail {
+    margin-top: 12rpx;
+}
+
+.detail-line {
+    display: block;
+    margin-top: 6rpx;
+    font-size: 20rpx;
+    color: #6b817f;
+    line-height: 1.5;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 14rpx;
+}
+
+.skill-tag {
+    padding: 6rpx 14rpx;
+    margin-right: 10rpx;
+    border-radius: 8rpx;
+    background: #eaf1fa;
+    color: #2a659c;
+    font-size: 19rpx;
+}
+
+.empty-tip {
+    display: block;
+    margin-top: 16rpx;
+    color: #0b6b68;
+    font-size: 23rpx;
+}
+
+
+/* 候选人管理：投递列表直接展示人岗匹配度 */
+.match-box {
+    margin-top: 16rpx;
+    padding: 18rpx 20rpx;
+    border-radius: 14rpx;
+    background: #f2f7f6;
+}
+
+.match-head {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.match-title {
+    font-size: 23rpx;
+    font-weight: 600;
+    color: #3c5553;
+}
+
+.match-score {
+    font-size: 26rpx;
+    font-weight: 700;
+    color: #0b6b68;
+}
+
+.match-score.match-high { color: #1c7a4f; }
+.match-score.match-good { color: #0b6b68; }
+.match-score.match-mid { color: #a17018; }
+.match-score.match-low { color: #b4593b; }
+
+.match-reason {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 21rpx;
+    line-height: 1.5;
+    color: #6e8381;
+}

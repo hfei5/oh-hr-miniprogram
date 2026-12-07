@@ -1,0 +1,98 @@
+<view class="page company-page">
+    <view class="login-prompt card" wx:if="{{!loggedIn}}">
+        <text class="prompt-title">请先登录</text>
+        <text class="prompt-desc">企业主页由招聘者账号管理。</text>
+        <view class="prompt-btn" bindtap="goLogin">去登录</view>
+    </view>
+
+    <view class="role-prompt card" wx:if="{{loggedIn && !isRecruiter}}">
+        <text class="prompt-title">身份不匹配</text>
+        <text class="prompt-desc">{{roleBlockText}}</text>
+    </view>
+
+    <block wx:if="{{loggedIn && isRecruiter}}">
+        <view class="company-hero card">
+            <image class="hero-logo hero-logo-img" wx:if="{{hasLogo}}" src="{{logoUrl}}" mode="aspectFill" bindtap="previewLogo"></image>
+            <view class="hero-logo" wx:else>{{logoText}}</view>
+            <view class="hero-main">
+                <text class="hero-name">{{profile.name}}</text>
+                <text class="hero-preview">{{previewText}}</text>
+                <view class="hero-stats">
+                    <text class="hero-stat">{{onlineJobs}} 个在招职位</text>
+                    <text class="hero-stat">共 {{jobCount}} 个职位</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="action-row">
+            <view class="action-btn" bindtap="toggleEdit">{{editBtnText}}</view>
+            <view class="action-btn ghost" bindtap="goCert">认证信息</view>
+        </view>
+
+        <view class="edit-card card" wx:if="{{editing}}">
+            <text class="form-title">编辑公司资料</text>
+            <text class="form-label">公司名称</text>
+            <input class="form-input" placeholder="请输入公司名称" value="{{name}}" data-field="name" bindinput="bindField" />
+            <text class="form-label">企业 Logo</text>
+            <view class="logo-editor">
+                <image class="logo-editor-img" wx:if="{{hasLogo}}" src="{{logoUrl}}" mode="aspectFill" bindtap="previewLogo"></image>
+                <view class="logo-editor-img logo-editor-placeholder" wx:else>{{logoText}}</view>
+                <view class="logo-editor-actions">
+                    <view class="logo-action" bindtap="chooseLogo">{{logoActionText}}</view>
+                    <view class="logo-action ghost" wx:if="{{hasLogo}}" bindtap="removeLogo">移除</view>
+                </view>
+            </view>
+            <text class="form-hint">上传后求职者端职位详情、企业主页都会展示；不传则使用下方文字缩写。</text>
+            <text class="form-label">Logo 文字（无图片时展示）</text>
+            <input class="form-input" placeholder="1 个字，用于头像展示" value="{{logoText}}" data-field="logoText" bindinput="bindField" />
+            <text class="form-label">所属行业</text>
+            <input class="form-input" placeholder="如：基础软件 / 开源鸿蒙" value="{{industry}}" data-field="industry" bindinput="bindField" />
+            <text class="form-label">企业规模</text>
+            <input class="form-input" placeholder="如：500-1000 人" value="{{scale}}" data-field="scale" bindinput="bindField" />
+            <text class="form-label">公司地址</text>
+            <input class="form-input" placeholder="请输入办公地址" value="{{address}}" data-field="address" bindinput="bindField" />
+            <text class="form-label">公司介绍</text>
+            <textarea class="form-textarea" placeholder="简单介绍公司与团队" value="{{intro}}" data-field="intro" bindinput="bindField" />
+            <text class="form-label">招聘人姓名</text>
+            <input class="form-input" placeholder="名片姓名" value="{{cardName}}" data-field="cardName" bindinput="bindField" />
+            <text class="form-label">招聘人职位</text>
+            <input class="form-input" placeholder="如：招聘负责人" value="{{cardRole}}" data-field="cardRole" bindinput="bindField" />
+            <text class="form-label">联系方式</text>
+            <input class="form-input" placeholder="电话或邮箱" value="{{contact}}" data-field="contact" bindinput="bindField" />
+            <view class="save-btn" bindtap="save">保存主页</view>
+        </view>
+
+        <view class="section-head" wx:if="{{!editing}}">
+            <text class="section-title">公司介绍</text>
+        </view>
+        <view class="intro-card card" wx:if="{{!editing}}">
+            <text class="intro-text">{{profile.intro}}</text>
+        </view>
+
+        <view class="section-head" wx:if="{{!editing}}">
+            <text class="section-title">招聘者名片</text>
+        </view>
+        <view class="card-card card" wx:if="{{!editing}}">
+            <text class="card-name">{{profile.cardName}} · {{profile.cardRole}}</text>
+            <text class="card-contact">{{profile.contact}}</text>
+            <text class="card-note">个人招聘者身份已在认证页标注，求职者可见真实身份。</text>
+        </view>
+
+        <view class="section-head">
+            <text class="section-title">在招职位展示</text>
+            <text class="section-more" bindtap="goJobManage">管理全部 →</text>
+        </view>
+        <view class="job-mini card" wx:for="{{myJobs}}" wx:key="id" data-id="{{item.id}}" bindtap="goJob">
+            <view class="job-mini-main">
+                <text class="job-mini-title">{{item.title}}</text>
+                <text class="job-mini-meta">{{item.city}} · {{item.salary}}</text>
+            </view>
+            <text class="job-mini-arrow">›</text>
+        </view>
+    </block>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

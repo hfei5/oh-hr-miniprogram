@@ -1,0 +1,77 @@
+<view class="page cert-page">
+    <view class="login-prompt card" wx:if="{{!loggedIn}}">
+        <text class="prompt-title">请先登录</text>
+        <text class="prompt-desc">企业认证与实名认证需要招聘者账号。</text>
+        <view class="prompt-btn" bindtap="goLogin">去登录</view>
+    </view>
+
+    <view class="role-prompt card" wx:if="{{loggedIn && !isRecruiter}}">
+        <text class="prompt-title">身份不匹配</text>
+        <text class="prompt-desc">{{roleBlockText}}</text>
+    </view>
+
+    <block wx:if="{{loggedIn && isRecruiter}}">
+        <view class="cert-hero card">
+            <text class="hero-eyebrow">VERIFICATION</text>
+            <text class="hero-title">企业 / 招聘者认证</text>
+            <text class="hero-desc">完成认证可提升候选人信任度，个人招聘者将标注真实身份，避免虚假招聘。</text>
+            <view class="progress-track">
+                <view class="progress-fill" style="width: {{completePercent}}%"></view>
+            </view>
+            <text class="progress-text">认证完成度 {{completePercent}}% · {{verifiedCount}} / 2 项已通过</text>
+        </view>
+
+        <view class="status-card card">
+            <view class="status-row">
+                <view class="status-left">
+                    <text class="status-name">招聘者实名认证</text>
+                    <text class="status-desc">核对真实姓名，保障沟通可信</text>
+                </view>
+                <text class="status-badge {{realBadgeClass}}">{{realBadge}}</text>
+            </view>
+            <view class="status-row">
+                <view class="status-left">
+                    <text class="status-name">企业营业执照认证</text>
+                    <text class="status-desc">企业主体需提供营业执照信息</text>
+                </view>
+                <text class="status-badge {{companyBadgeClass}}">{{companyBadge}}</text>
+            </view>
+            <text class="submit-note" wx:if="{{submittedText}}">{{submittedText}}</text>
+        </view>
+
+        <view class="form-card card">
+            <text class="form-title">认证信息</text>
+            <text class="form-label">招聘者身份</text>
+            <view class="radio-row">
+                <view class="{{personalClass}}" bindtap="choosePersonal">个人招聘者</view>
+                <view class="{{enterpriseClass}}" bindtap="chooseEnterprise">企业招聘者</view>
+            </view>
+            <text class="identity-hint">{{identityHint}}</text>
+
+            <text class="form-label">真实姓名</text>
+            <input class="form-input" placeholder="请输入真实姓名" value="{{realName}}" bindinput="onRealNameInput" />
+
+            <text class="form-label">企业 / 公司名称</text>
+            <input class="form-input" placeholder="个人招聘者可填写所属团队或留空" value="{{companyName}}" bindinput="onCompanyInput" />
+
+            <text class="form-label">营业执照号</text>
+            <input class="form-input" placeholder="企业认证必填，个人招聘者可留空" value="{{licenseNo}}" bindinput="onLicenseInput" />
+
+            <view class="submit-btn" bindtap="submitCert">提交认证资料</view>
+            <text class="form-tip">提交的资料仅用于身份核验，不会公开展示给求职者。</text>
+        </view>
+
+        <view class="link-card card" bindtap="goCompanyManage">
+            <view class="link-main">
+                <text class="link-title">企业主页资料</text>
+                <text class="link-desc">公司名、Logo、行业、规模、地址、介绍</text>
+            </view>
+            <text class="link-arrow">›</text>
+        </view>
+    </block>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

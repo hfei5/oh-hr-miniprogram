@@ -1,0 +1,133 @@
+.company {
+    padding-top: 16rpx;
+}
+
+.company-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 44rpx 32rpx;
+}
+
+.company-logo {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 28rpx;
+    background: linear-gradient(135deg, #0b6b68, #23a29c);
+    color: #ffffff;
+    font-size: 48rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.company-logo-img {
+    background: #f0f5f4;
+}
+
+.company-name {
+    margin-top: 22rpx;
+    font-size: 36rpx;
+    font-weight: 700;
+}
+
+.company-industry {
+    margin-top: 8rpx;
+    font-size: 23rpx;
+    color: #8a9998;
+}
+
+.company-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20rpx;
+}
+
+.company-tag {
+    padding: 8rpx 14rpx;
+    margin: 0 8rpx 8rpx 0;
+    border-radius: 8rpx;
+    background: #eef5f4;
+    color: #0b6b68;
+    font-size: 20rpx;
+}
+
+.company-desc {
+    margin-top: 20rpx;
+    padding-top: 20rpx;
+    border-top: 2rpx solid #f0f3f2;
+    color: #536966;
+    font-size: 24rpx;
+    line-height: 1.8;
+}
+
+.contact-btn {
+    margin-top: 26rpx;
+    padding: 16rpx 56rpx;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 26rpx;
+}
+
+.company-report {
+    display: block;
+    margin-top: 20rpx;
+    text-align: center;
+    font-size: 21rpx;
+    color: #93a1a0;
+}
+
+.job-card {
+    margin-bottom: 14rpx;
+    padding: 24rpx;
+}
+
+.job-card-head {
+    display: flex;
+    justify-content: space-between;
+}
+
+.job-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    flex: 1;
+    padding-right: 14rpx;
+}
+
+.job-salary {
+    color: #c2662e;
+    font-size: 26rpx;
+    font-weight: 700;
+}
+
+.job-meta {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 22rpx;
+    color: #8a9998;
+}
+
+.job-tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 14rpx;
+}
+
+.job-tag {
+    padding: 6rpx 14rpx;
+    margin-right: 10rpx;
+    border-radius: 8rpx;
+    background: #eef5f4;
+    color: #0b6b68;
+    font-size: 20rpx;
+}
+
+.profile-hidden-tip {
+    display: block;
+    margin-top: 20rpx;
+    font-size: 23rpx;
+    color: #9aa8a6;
+}

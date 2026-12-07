@@ -1,0 +1,292 @@
+.chat-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f5f8f8;
+}
+
+.peer-bar {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 28rpx;
+    background: #ffffff;
+    border-bottom: 2rpx solid #edf2f1;
+}
+
+.peer-avatar {
+    width: 72rpx;
+    height: 72rpx;
+    border-radius: 18rpx;
+    background: #e6f2f1;
+    color: #0b6b68;
+    font-size: 28rpx;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.peer-info {
+    display: flex;
+    flex-direction: column;
+    margin-left: 16rpx;
+    flex: 1;
+}
+
+.peer-resume {
+    padding: 10rpx 22rpx;
+    border-radius: 999rpx;
+    background: #e7f1f0;
+    color: #0b6b68;
+    font-size: 22rpx;
+    margin-right: 12rpx;
+    flex-shrink: 0;
+}
+
+.peer-report {
+    padding: 10rpx 22rpx;
+    border-radius: 999rpx;
+    background: #fbf0ed;
+    color: #b4593b;
+    font-size: 22rpx;
+    flex-shrink: 0;
+}
+
+.peer-name {
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.peer-status {
+    margin-top: 6rpx;
+    font-size: 20rpx;
+    color: #93a1a0;
+}
+
+.chat-list {
+    flex: 1;
+    padding: 24rpx 24rpx 40rpx;
+    overflow-y: auto;
+}
+
+.chat-tip {
+    text-align: center;
+    color: #a3b0ae;
+    font-size: 20rpx;
+    margin-bottom: 24rpx;
+}
+
+.msg-row {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 28rpx;
+}
+
+.msg-row.mine {
+    justify-content: flex-end;
+}
+
+.msg-avatar {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 16rpx;
+    flex-shrink: 0;
+    background: #e6f2f1;
+    color: #0b6b68;
+    font-size: 24rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mine-avatar {
+    background: #0b6b68;
+    color: #ffffff;
+}
+
+.msg-body {
+    display: flex;
+    flex-direction: column;
+    max-width: 72%;
+    margin: 0 16rpx;
+}
+
+.msg-row.mine .msg-body {
+    align-items: flex-end;
+}
+
+.bubble {
+    padding: 20rpx 24rpx;
+    border-radius: 18rpx 18rpx 18rpx 6rpx;
+    background: #ffffff;
+    color: #2b4442;
+    font-size: 26rpx;
+    line-height: 1.6;
+    box-shadow: 0 4rpx 14rpx rgba(18, 74, 72, 0.05);
+}
+
+.msg-row.mine .bubble {
+    border-radius: 18rpx 18rpx 6rpx 18rpx;
+    background: #0b6b68;
+    color: #ffffff;
+}
+
+.resume-bubble {
+    display: flex;
+    flex-direction: column;
+    border: 2rpx solid #b8dcd8;
+}
+
+.resume-card-link {
+    display: flex;
+    flex-direction: column;
+    margin-top: 16rpx;
+    padding: 16rpx 18rpx;
+    border-radius: 12rpx;
+    background: #e8f4f2;
+}
+
+.msg-row.mine .resume-card-link {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.resume-card-meta {
+    font-size: 20rpx;
+    opacity: 0.85;
+}
+
+.resume-card-action {
+    margin-top: 6rpx;
+    font-size: 24rpx;
+    font-weight: 700;
+    color: #0b6b68;
+}
+
+.msg-row.mine .resume-card-action {
+    color: #ffffff;
+}
+
+.msg-time {
+    margin-top: 10rpx;
+    color: #a3b0ae;
+    font-size: 19rpx;
+}
+
+.input-bar {
+    display: flex;
+    align-items: center;
+    padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+    background: #ffffff;
+    border-top: 2rpx solid #edf2f1;
+}
+
+.chat-input {
+    flex: 1;
+    height: 76rpx;
+    padding: 0 24rpx;
+    border-radius: 999rpx;
+    background: #f4f7f6;
+    font-size: 26rpx;
+}
+
+.send-btn {
+    margin-left: 16rpx;
+    padding: 20rpx 32rpx;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 26rpx;
+}
+
+.recruiter-tools,
+.seeker-tools {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 12rpx 20rpx;
+    background: #f0f6f5;
+}
+
+.tool-chip {
+    padding: 10rpx 18rpx;
+    margin: 6rpx 10rpx 6rpx 0;
+    border-radius: 999rpx;
+    background: #fff;
+    border: 2rpx solid #dceae8;
+    color: #0b6b68;
+    font-size: 21rpx;
+}
+
+.quick-reply-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 84rpx;
+    padding: 0 20rpx;
+    background: #fafcfb;
+    border-top: 2rpx solid #edf2f1;
+}
+
+.quick-reply-label {
+    flex-shrink: 0;
+    margin-right: 14rpx;
+    color: #8b9b99;
+    font-size: 21rpx;
+}
+
+/* 真机上的 scroll-view 不能开 enable-flex，否则子元素会被压扁叠在一起 */
+.quick-reply-row {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 60rpx;
+    white-space: nowrap;
+}
+
+.quick-reply-chip {
+    display: inline-block;
+    vertical-align: middle;
+    height: 56rpx;
+    max-width: 300rpx;
+    padding: 0 20rpx;
+    margin-right: 12rpx;
+    border-radius: 999rpx;
+    background: #e7f1f0;
+    color: #0b6b68;
+    font-size: 21rpx;
+    line-height: 56rpx;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 招聘者索要简历 / 求职者一键发送 */
+.resume-request-card {
+    display: flex;
+    flex-direction: column;
+    margin-top: 16rpx;
+    padding: 16rpx 18rpx;
+    border-radius: 12rpx;
+    background: #fff6ea;
+}
+
+.resume-request-title {
+    font-size: 21rpx;
+    color: #9a6a3c;
+}
+
+.resume-request-btn {
+    margin-top: 8rpx;
+    padding: 10rpx 18rpx;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 22rpx;
+    text-align: center;
+}
+
+.resume-request-hint {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 20rpx;
+    opacity: 0.8;
+}

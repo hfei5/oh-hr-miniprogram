@@ -1,0 +1,8 @@
+[
+  { "PhoneNumber": "注册账号并用于登录身份识别" },
+  { "Album": "上传或更换个人头像和职位图片" },
+  { "ChooseLocation": "发布职位时选择工作地点并在详情页展示" },
+  { "Clipboard": "复制职位分享链接和联系方式" },
+  { "MessageFile": "上传简历附件文件" },
+  { "EXUserPublishContent": "发布职位信息、投递简历记录及向 AI 助手提交咨询内容" }
+]

@@ -1,0 +1,65 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/jobs/jobs",
+    "pages/skills/skills",
+    "pages/messages/messages",
+    "pages/profile/profile",
+    "pages/job-detail/job-detail",
+    "pages/post-job/post-job",
+    "pages/submit-result/submit-result",
+    "pages/search/search",
+    "pages/company/company",
+    "pages/edit-profile/edit-profile",
+    "pages/chat/chat",
+    "pages/login/login",
+    "pages/local-data-manager/local-data-manager",
+    "pages/resume/resume",
+    "pages/progress/progress",
+    "pages/interviews/interviews",
+    "pages/interview-invite/interview-invite",
+    "pages/my-skills/my-skills",
+    "pages/edit-job/edit-job",
+    "pages/certification/certification",
+    "pages/company-manage/company-manage",
+    "pages/recruit-stats/recruit-stats",
+    "pages/applications/applications",
+    "pages/favorites/favorites",
+    "pages/favorite-candidates/favorite-candidates",
+    "pages/companies/companies",
+    "pages/pending-applications/pending-applications",
+    "pages/feedback/feedback",
+    "pages/report-admin/report-admin",
+    "pages/candidate-resume/candidate-resume",
+    "pages/ai-assistant/ai-assistant",
+    "pages/ai-resume/ai-resume",
+    "pages/job-match/job-match",
+    "pages/city-picker/city-picker",
+    "pages/welfare-picker/welfare-picker",
+    "pages/salary-picker/salary-picker",
+    "pages/date-picker/date-picker",
+    "pages/skill-picker/skill-picker",
+    "pages/agreement/agreement",
+    "pages/about/about",
+    "pages/privacy-settings/privacy-settings",
+    "pages/notification-settings/notification-settings",
+    "pages/greeting/greeting"
+  ],
+  "window": {
+    "navigationBarTitleText": "鸿云人才",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f8f8",
+    "backgroundTextStyle": "light"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于发布职位时选择工作地点，以及在职位详情中查看位置并导航"
+    }
+  },
+  "requiredPrivateInfos": [
+    "chooseLocation"
+  ],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

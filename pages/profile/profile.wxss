@@ -1,0 +1,399 @@
+.profile {
+    padding-top: 16rpx;
+    padding-bottom: 160rpx;
+}
+
+.role-section {
+    margin-bottom: 22rpx;
+}
+
+.role-label {
+    display: block;
+    margin-bottom: 12rpx;
+    color: #0b6b68;
+    font-size: 23rpx;
+    font-weight: 700;
+}
+
+.role-badge {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 24rpx;
+    border-radius: 20rpx;
+    background: #e7f1f0;
+    border: 2rpx solid #d3e5e2;
+}
+
+.role-badge-icon {
+    width: 52rpx;
+    height: 52rpx;
+    line-height: 52rpx;
+    text-align: center;
+    border-radius: 50%;
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 24rpx;
+    font-weight: 700;
+    margin-right: 18rpx;
+}
+
+.role-badge-text {
+    color: #0b4f4c;
+    font-size: 28rpx;
+    font-weight: 700;
+}
+
+.role-badge-note {
+    margin-left: auto;
+    color: #7d9693;
+    font-size: 22rpx;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    padding: 32rpx;
+}
+
+.avatar {
+    width: 104rpx;
+    height: 104rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0b6b68, #23a29c);
+    color: #ffffff;
+    font-size: 40rpx;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.avatar-image {
+    width: 104rpx;
+    height: 104rpx;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #e6f2f1;
+}
+
+.profile-main {
+    display: flex;
+    flex-direction: column;
+    margin-left: 22rpx;
+    flex: 1;
+}
+
+.name-row {
+    display: flex;
+    align-items: baseline;
+}
+
+.nickname {
+    font-size: 30rpx;
+    font-weight: 700;
+}
+
+.account-phone {
+    margin-left: 12rpx;
+    color: #9aaba9;
+    font-size: 20rpx;
+}
+
+.intro {
+    margin-top: 10rpx;
+    font-size: 22rpx;
+    color: #8a9998;
+    line-height: 1.5;
+}
+
+.profile-skills {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 14rpx;
+}
+
+.profile-skill {
+    padding: 6rpx 12rpx;
+    margin-right: 8rpx;
+    border-radius: 8rpx;
+    background: #eef5f4;
+    color: #0b6b68;
+    font-size: 19rpx;
+}
+
+.edit-tip {
+    color: #0b6b68;
+    font-size: 24rpx;
+}
+
+.menu-card {
+    margin-top: 16rpx;
+    padding: 8rpx 26rpx;
+}
+
+.menu-title {
+    padding: 20rpx 0 6rpx;
+    color: #93a1a0;
+    font-size: 21rpx;
+    font-weight: 600;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26rpx 0;
+    border-bottom: 2rpx solid #f2f5f4;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-text {
+    font-size: 27rpx;
+    color: #2b4442;
+}
+
+.menu-item-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding-right: 16rpx;
+}
+
+.menu-desc {
+    margin-top: 8rpx;
+    color: #8a9998;
+    font-size: 21rpx;
+    line-height: 1.5;
+}
+
+.menu-arrow {
+    font-size: 38rpx;
+    color: #b8c7c5;
+}
+
+.logout-btn {
+    margin-top: 30rpx;
+    padding: 26rpx 0;
+    text-align: center;
+    border-radius: 16rpx;
+    background: #ffffff;
+    color: #c05a4e;
+    font-size: 25rpx;
+    box-shadow: 0 2rpx 8rpx rgba(18, 74, 72, 0.05);
+}
+
+.login-prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56rpx 40rpx;
+    text-align: center;
+}
+
+.prompt-avatar {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0b6b68, #23a29c);
+    color: #ffffff;
+    font-size: 50rpx;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.prompt-title {
+    margin-top: 26rpx;
+    font-size: 31rpx;
+    font-weight: 700;
+    color: #142c2b;
+}
+
+.prompt-desc {
+    margin-top: 14rpx;
+    font-size: 22rpx;
+    color: #8a9998;
+    line-height: 1.7;
+}
+
+.prompt-btn {
+    margin-top: 34rpx;
+    padding: 20rpx 56rpx;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 26rpx;
+    font-weight: 600;
+}
+
+.foot-note {
+    text-align: center;
+    color: #b0bcba;
+    font-size: 21rpx;
+    margin-top: 40rpx;
+}
+
+.confirm-mask {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 28, 27, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.confirm-box {
+    width: 580rpx;
+    padding: 44rpx 40rpx 36rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+    box-shadow: 0 12rpx 40rpx rgba(9, 40, 38, 0.18);
+}
+
+.confirm-title {
+    display: block;
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #142c2b;
+    text-align: center;
+}
+
+.confirm-desc {
+    display: block;
+    margin-top: 18rpx;
+    font-size: 24rpx;
+    color: #6b817f;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.confirm-actions {
+    display: flex;
+    margin-top: 40rpx;
+    gap: 20rpx;
+}
+
+.confirm-btn {
+    flex: 1;
+    padding: 20rpx 0;
+    border-radius: 999rpx;
+    font-size: 26rpx;
+    font-weight: 600;
+    text-align: center;
+}
+
+.confirm-btn.cancel {
+    background: #edf3f2;
+    color: #45605e;
+}
+
+.confirm-btn.danger {
+    background: #0b6b68;
+    color: #ffffff;
+}
+
+.role-badge.recruiter-badge {
+    background: #eaf1fa;
+    border-color: #d5e3f6;
+}
+
+.role-badge.recruiter-badge .role-badge-icon {
+    background: #2a659c;
+}
+
+.role-badge.recruiter-badge .role-badge-text {
+    color: #244d78;
+}
+
+.skill-strip {
+    margin-top: 16rpx;
+    padding: 24rpx 28rpx;
+}
+
+.strip-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.strip-title {
+    font-size: 25rpx;
+    font-weight: 700;
+    color: #183330;
+}
+
+.strip-more {
+    font-size: 21rpx;
+    color: #0b6b68;
+}
+
+.strip-text {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 22rpx;
+    color: #5f7a77;
+    line-height: 1.6;
+}
+
+.quick-card {
+    margin-top: 16rpx;
+    padding: 24rpx 20rpx 12rpx;
+}
+
+.quick-title {
+    display: block;
+    margin-left: 8rpx;
+    font-size: 24rpx;
+    font-weight: 700;
+    color: #183330;
+}
+
+.quick-grid {
+    display: flex;
+    margin-top: 20rpx;
+}
+
+.quick-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12rpx 0 20rpx;
+}
+
+.quick-icon {
+    width: 76rpx;
+    height: 76rpx;
+    border-radius: 24rpx;
+    background: #e7f1f0;
+    color: #0b6b68;
+    font-size: 30rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quick-text {
+    margin-top: 12rpx;
+    font-size: 21rpx;
+    color: #4c6663;
+}
+
+/* 注销账号：弱化视觉但保持可点，避免误触 */
+.delete-account-btn {
+    margin: 18rpx auto 0;
+    padding: 12rpx 24rpx;
+    color: #9a6a5c;
+    font-size: 22rpx;
+    text-align: center;
+}

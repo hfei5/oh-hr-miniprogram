@@ -1,0 +1,159 @@
+<view class="page resume-page">
+    <view class="login-prompt card" wx:if="{{!loggedIn}}">
+        <text class="prompt-title">登录后创建你的简历</text>
+        <text class="prompt-desc">简历与账号绑定，投递职位时会一起附给企业，招聘者可以在投递进度里查看。</text>
+        <view class="primary-btn" bindtap="goLogin">立即登录</view>
+    </view>
+
+    <view class="role-prompt card" wx:if="{{showRecruiterPrompt}}">
+        <text class="prompt-title">简历中心仅对求职者开放</text>
+        <text class="prompt-desc">当前账号是招聘者身份（注册后固定）。如需查看候选人简历，请到「收到的投递 → 查看进度」。</text>
+        <view class="outline-btn" bindtap="goJobs">去浏览职位</view>
+    </view>
+
+    <block wx:if="{{showMain}}">
+        <view class="score-card card">
+            <view class="score-head">
+                <view>
+                    <text class="score-label">简历完整度</text>
+                    <text class="score-value">{{percentText}}</text>
+                </view>
+                <text class="score-update">{{updatedText}}</text>
+            </view>
+            <view class="progress-track">
+                <view class="progress-fill" style="width:{{percent}}%"></view>
+            </view>
+            <text class="score-tip">{{missingText}}</text>
+            <view class="check-row">
+                <text class="{{item.className}}" wx:for="{{checkFields}}" wx:key="key">{{item.stateText}} {{item.label}}</text>
+            </view>
+        </view>
+
+        <view class="card ai-entry" bindtap="goAiOptimize">
+            <view class="ai-entry-icon">AI</view>
+            <view class="ai-entry-main">
+                <text class="ai-entry-title">简历智能优化</text>
+                <text class="ai-entry-desc">诊断完整度，给出可执行的改进建议，一键补充技能与自我评价</text>
+            </view>
+            <text class="ai-entry-arrow">›</text>
+        </view>
+
+        <view class="card form-card">
+            <text class="card-title">基本信息</text>
+            <view class="form-field" wx:for="{{basicFields}}" wx:key="key">
+                <text class="field-label">{{item.label}}</text>
+                <input class="field-input" value="{{item.value}}" placeholder="{{item.placeholder}}" data-key="{{item.key}}" bindinput="onBasicInput" />
+            </view>
+        </view>
+
+        <view class="card form-card">
+            <text class="card-title">自我评价</text>
+            <textarea class="intro-input" value="{{resume.intro}}" maxlength="500" placeholder="用两三句话说明你的方向、优势和期待" bindinput="onIntroInput" />
+        </view>
+
+        <view class="card form-card">
+            <text class="card-title">技能标签</text>
+            <view class="skill-input-row">
+                <input class="field-input skill-input" value="{{skillInput}}" placeholder="如：ArkTS、C++、分布式软总线" bindinput="onSkillInput" />
+                <view class="add-btn" bindtap="addSkill">添加</view>
+            </view>
+            <view class="skill-row">
+                <view class="skill-chip" wx:for="{{previewSkills}}" wx:key="name" data-name="{{item.name}}" bindtap="removeSkill">{{item.name}} ×</view>
+            </view>
+            <text class="form-hint" wx:if="{{previewHasSkills}}">点击标签可删除，最多 20 个</text>
+            <text class="form-hint" wx:if="{{!previewHasSkills}}">还没有技能标签，添加一个更容易被企业看到</text>
+        </view>
+
+        <view class="card form-card">
+            <view class="section-head">
+                <view class="section-head-left">
+                    <text class="card-title">简历附件</text>
+                    <text class="section-count">{{attachCountText}}</text>
+                </view>
+                <text class="section-add" bindtap="chooseAttachment">+ 上传</text>
+            </view>
+            <text class="form-hint">可上传简历 PDF、作品集或证书，最多 5 个、单个不超过 20MB；上传后记得点底部「保存简历」，投递时会附给企业。</text>
+            <view class="attach-item" wx:for="{{attachViews}}" wx:key="id">
+                <view class="attach-icon">{{item.extText}}</view>
+                <view class="attach-main">
+                    <text class="attach-name">{{item.name}}</text>
+                    <text class="attach-meta">{{item.sizeText}}</text>
+                </view>
+                <view class="attach-actions">
+                    <text class="{{item.canPreviewClass}}" data-id="{{item.id}}" bindtap="previewAttachment">查看</text>
+                    <text class="attach-btn danger" data-id="{{item.id}}" bindtap="removeAttachment">删除</text>
+                </view>
+            </view>
+            <text class="section-empty" wx:if="{{!hasAttachments}}">还没有上传附件，有简历文件可以放这里</text>
+        </view>
+
+        <view class="card section-card" wx:for="{{sections}}" wx:key="key">
+            <view class="section-head">
+                <view class="section-head-left">
+                    <text class="card-title">{{item.title}}</text>
+                    <text class="section-count">{{item.countText}}</text>
+                </view>
+                <text class="section-add" data-key="{{item.key}}" bindtap="openAdd">+ 添加</text>
+            </view>
+            <view class="entry" wx:for="{{item.items}}" wx:for-item="entry" wx:for-index="entryIndex" wx:key="id">
+                <view class="entry-main">
+                    <text class="entry-title">{{entry.titleText}}</text>
+                    <text class="entry-meta">{{entry.metaText}}</text>
+                    <text class="entry-desc" wx:if="{{entry.showDesc}}">{{entry.descText}}</text>
+                </view>
+                <view class="entry-actions">
+                    <text class="entry-btn" data-key="{{entry.sectionKey}}" data-index="{{entryIndex}}" bindtap="openEdit">编辑</text>
+                    <text class="entry-btn danger" data-key="{{entry.sectionKey}}" data-index="{{entryIndex}}" bindtap="removeEntry">删除</text>
+                </view>
+            </view>
+            <text class="section-empty" wx:if="{{item.isEmpty}}">还没有填写，点击「+ 添加」补充一段经历</text>
+        </view>
+
+        <view class="card preview-card">
+            <text class="card-title">简历预览 · 企业看到的样子</text>
+            <view class="preview-head">
+                <text class="preview-name">{{previewName}}</text>
+                <text class="preview-intent">{{previewIntent}}</text>
+            </view>
+            <text class="preview-contact" wx:if="{{previewContact}}">{{previewContact}}</text>
+            <text class="preview-intro">{{previewIntro}}</text>
+            <view class="skill-row" wx:if="{{previewHasSkills}}">
+                <text class="preview-skill" wx:for="{{previewSkills}}" wx:key="name">{{item.name}}</text>
+            </view>
+        </view>
+
+        <view class="primary-btn save-btn" bindtap="save">保存简历</view>
+        <text class="foot-hint">保存后，之后每次投递都会自动附上最新简历。</text>
+    </block>
+
+    <view class="confirm-bar" wx:if="{{showAttachRemove}}">
+        <view class="confirm-bar-inner" catchtap="noop">
+            <text class="confirm-bar-text">确定移除这个附件吗？移除后需要保存简历才会生效。</text>
+            <view class="confirm-bar-actions">
+                <view class="editor-btn cancel" bindtap="cancelRemoveAttachment">取消</view>
+                <view class="editor-btn confirm" bindtap="confirmRemoveAttachment">确定</view>
+            </view>
+        </view>
+    </view>
+
+    <view class="editor-mask" wx:if="{{editorOpen}}" bindtap="closeEditor">
+        <view class="editor-box" catchtap="noop">
+            <text class="editor-title">{{editorTitle}}</text>
+            <view class="form-field" wx:for="{{editorFields}}" wx:key="key">
+                <text class="field-label">{{item.label}}</text>
+                <textarea wx:if="{{item.multiline}}" class="editor-textarea" value="{{item.value}}" placeholder="{{item.placeholder}}" data-key="{{item.key}}" bindinput="onEditorInput" />
+                <input wx:else class="field-input" value="{{item.value}}" placeholder="{{item.placeholder}}" data-key="{{item.key}}" bindinput="onEditorInput" />
+            </view>
+            <text class="editor-hint">{{editorHint}}</text>
+            <view class="editor-actions">
+                <view class="editor-btn cancel" bindtap="closeEditor">取消</view>
+                <view class="editor-btn confirm" bindtap="saveEditor">确定</view>
+            </view>
+        </view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

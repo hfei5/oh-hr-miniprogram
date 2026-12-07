@@ -1,0 +1,90 @@
+<view class="page profile tab-page">
+    <block wx:if="{{loggedIn}}">
+        <view class="role-section">
+            <view class="role-label">当前身份</view>
+            <view class="role-badge {{roleBadgeClass}}">
+                <text class="role-badge-icon">{{roleBadgeIcon}}</text>
+                <text class="role-badge-text">{{roleLabel}}</text>
+                <text class="role-badge-note">{{roleNote}}</text>
+            </view>
+        </view>
+
+        <view class="card profile-card">
+            <image wx:if="{{avatarPath}}" class="avatar-image" src="{{avatarPath}}" mode="aspectFill" bindtap="goEdit"></image>
+            <view wx:else class="avatar" bindtap="goEdit">{{avatarText}}</view>
+            <view class="profile-main">
+                <view class="name-row">
+                    <text class="nickname">{{displayNickname}}</text>
+                    <text class="account-phone" wx:if="{{account}}">{{account.phone}}</text>
+                </view>
+                <text class="intro">{{displayIntro}}</text>
+                <view class="profile-skills" wx:if="{{showSkillTags}}">
+                    <text class="profile-skill" wx:for="{{mySkills}}" wx:key="*this">{{item}}</text>
+                </view>
+            </view>
+            <text class="edit-tip" bindtap="goEdit">编辑</text>
+        </view>
+
+        <view class="card skill-strip" wx:if="{{showSkillStrip}}" bindtap="goMySkills">
+            <view class="strip-head">
+                <text class="strip-title">我的技能方向</text>
+                <text class="strip-more">自主设置 ›</text>
+            </view>
+            <text class="strip-text">{{skillStripText}}</text>
+        </view>
+
+        <view class="menu-card card" wx:for="{{menuGroups}}" wx:for-item="group" wx:for-index="groupIndex" wx:key="key">
+            <view class="menu-title">{{group.title}}</view>
+            <view class="menu-item" wx:for="{{group.items}}" wx:for-item="menuItem" wx:for-index="itemIndex" wx:key="key" data-group="{{groupIndex}}" data-index="{{itemIndex}}" bindtap="handleMenuTap">
+                <view class="menu-item-main">
+                    <text class="menu-text">{{menuItem.text}}</text>
+                    <text class="menu-desc" wx:if="{{menuItem.desc}}">{{menuItem.desc}}</text>
+                </view>
+                <text class="menu-arrow">›</text>
+            </view>
+        </view>
+
+        <view class="logout-btn" bindtap="logout">退出登录</view>
+    </block>
+
+    <block wx:else>
+        <view class="card login-prompt">
+            <view class="prompt-avatar">?</view>
+            <text class="prompt-title">登录后使用完整功能</text>
+            <text class="prompt-desc">投递职位、管理简历、发布招聘、查看消息都需要登录账号。可用手机号注册，或一键体验演示账号。</text>
+            <view class="prompt-btn" bindtap="goLogin">立即登录 / 注册</view>
+        </view>
+        <view class="menu-card card">
+            <view class="menu-title">常用服务</view>
+            <view class="menu-item" bindtap="goAbout">
+                <text class="menu-text">关于鸿云人才</text>
+                <text class="menu-arrow">›</text>
+            </view>
+        </view>
+    </block>
+
+    <view class="foot-note">鸿云人才 · 连接开源鸿蒙的技术人与好机会</view>
+
+    <view class="confirm-mask" wx:if="{{showLogoutConfirm}}" bindtap="cancelLogout">
+        <view class="confirm-box" catchtap="noop">
+            <text class="confirm-title">退出登录</text>
+            <text class="confirm-desc">退出后需要重新登录才能查看个人数据，确定退出吗？</text>
+            <view class="confirm-actions">
+                <view class="confirm-btn cancel" bindtap="cancelLogout">取消</view>
+                <view class="confirm-btn danger" bindtap="confirmLogout">确认退出</view>
+            </view>
+        </view>
+    </view>
+
+    <view class="cust-tabbar">
+        <view class="cust-tabbar-item" wx:for="{{tabItems}}" wx:key="key" data-key="{{item.key}}" bindtap="onTabTap">
+            <image class="cust-tabbar-icon" src="{{item.iconPath}}" mode="aspectFit"></image>
+            <text class="cust-tabbar-text {{item.textClass}}">{{item.text}}</text>
+        </view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

@@ -1,0 +1,76 @@
+.page.agreement {
+    padding: 24rpx 28rpx 60rpx;
+}
+
+.doc-head {
+    display: flex;
+    flex-direction: column;
+    padding: 12rpx 4rpx 24rpx;
+}
+
+.doc-title {
+    font-size: 40rpx;
+    font-weight: 700;
+    color: #183330;
+}
+
+.doc-subtitle {
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    color: #6e8381;
+}
+
+.doc-update {
+    margin-top: 8rpx;
+    font-size: 21rpx;
+    color: #a3b0ae;
+}
+
+.doc-switch {
+    display: flex;
+    flex-direction: row;
+    padding: 8rpx;
+    margin-bottom: 20rpx;
+    background: #eaf1f0;
+    border-radius: 999rpx;
+}
+
+.switch-item {
+    flex: 1;
+    padding: 16rpx 0;
+    text-align: center;
+    font-size: 25rpx;
+    color: #6e8381;
+    border-radius: 999rpx;
+}
+
+.switch-item.active {
+    background: #ffffff;
+    color: #0b6b68;
+    font-weight: 700;
+}
+
+.card.doc-card {
+    margin-bottom: 16rpx;
+}
+
+.section-heading {
+    font-size: 27rpx;
+    font-weight: 700;
+    color: #183330;
+}
+
+.doc-paragraph {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 24rpx;
+    line-height: 1.8;
+    color: #536966;
+}
+
+.doc-foot {
+    margin-top: 30rpx;
+    text-align: center;
+    font-size: 20rpx;
+    color: #a3b0ae;
+}

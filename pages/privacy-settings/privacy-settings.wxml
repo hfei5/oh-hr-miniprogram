@@ -1,0 +1,67 @@
+<view class="page privacy">
+    <view class="intro">
+        <text class="intro-title">隐私设置</text>
+        <text class="intro-desc">{{introText || '按账号保存你的隐私偏好，随时可以调整'}}</text>
+    </view>
+
+    <view class="card login-card" wx:if="{{!loggedIn}}">
+        <text class="card-title">登录后管理隐私设置</text>
+        <text class="card-desc">登录后在「我的 - 隐私设置」里随时调整。</text>
+        <view class="primary-btn" bindtap="goLogin">去登录 / 注册</view>
+    </view>
+
+    <block wx:if="{{loggedIn}}">
+        <view class="card summary-card">
+            <view class="summary-head">
+                <text class="card-title">{{summaryTitle || '信息可见范围'}}</text>
+                <text class="privacy-tag">{{onCountText}}</text>
+            </view>
+            <text class="card-desc">{{savedText}}</text>
+            <text class="card-desc">{{summaryDesc || ''}}</text>
+        </view>
+
+        <view class="card setting-card">
+            <view class="setting-row" wx:for="{{items}}" wx:key="key" data-key="{{item.key}}" bindtap="toggle">
+                <view class="setting-main">
+                    <text class="setting-title">{{item.title}}</text>
+                    <text class="setting-desc">{{item.desc}}</text>
+                </view>
+                <view class="switch {{item.switchClass}}">
+                    <view class="switch-knob {{item.knobClass}}"></view>
+                </view>
+            </view>
+        </view>
+
+        <view class="action-row">
+            <view class="reset-btn" bindtap="resetAll">恢复默认</view>
+        </view>
+
+        <view class="card account-card">
+            <text class="card-title">账号管理</text>
+            <text class="card-desc">当前账号：{{accountPhone}}</text>
+            <view class="account-actions">
+                <view class="account-btn" bindtap="logout">退出登录</view>
+                <view class="account-btn danger" bindtap="requestDeleteAccount">注销账号</view>
+            </view>
+            <text class="account-note">注销会永久删除该账号的简历、投递、收藏、消息与发布的职位，且无法恢复。</text>
+            <view class="account-manager-link" bindtap="goLocalManager">忘记账号 / 清理本机岗位 →</view>
+        </view>
+    </block>
+</view>
+
+<!-- 注销二次确认 -->
+<view class="confirm-mask" wx:if="{{showDeleteConfirm}}" bindtap="cancelDeleteAccount">
+    <view class="confirm-box" catchtap="noop">
+        <text class="confirm-title">注销账号</text>
+        <text class="confirm-desc">注销后，该账号的简历、投递、收藏、消息、发布的职位等数据将被永久删除，且无法恢复。确定要继续吗？</text>
+        <view class="confirm-actions">
+            <view class="confirm-btn cancel" bindtap="cancelDeleteAccount">取消</view>
+            <view class="confirm-btn danger" bindtap="confirmDeleteAccount">确认注销</view>
+        </view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

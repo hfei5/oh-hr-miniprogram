@@ -1,0 +1,167 @@
+<view class="page interviews-page">
+    <view class="login-prompt card" wx:if="{{!loggedIn}}">
+        <text class="prompt-title">登录后查看面试日程</text>
+        <text class="prompt-desc">企业发出的面试邀请、你确认的面试安排都会在这里集中管理。</text>
+        <view class="primary-btn" bindtap="goLogin">立即登录</view>
+    </view>
+
+    <block wx:if="{{loggedIn}}">
+        <view class="head">
+            <text class="head-title">{{pageTitle}}</text>
+            <text class="head-desc">{{headDesc}}</text>
+        </view>
+
+        <view class="summary card">
+            <view class="summary-item">
+                <text class="summary-value">{{totalCount}}</text>
+                <text class="summary-label">全部邀请</text>
+            </view>
+            <view class="summary-item">
+                <text class="summary-value">{{pendingCount}}</text>
+                <text class="summary-label">待确认</text>
+            </view>
+            <view class="summary-item">
+                <text class="summary-value">{{acceptedCount}}</text>
+                <text class="summary-label">已确认</text>
+            </view>
+        </view>
+
+        <view class="pending-banner" wx:if="{{showPendingBanner}}" bindtap="goApplications">
+            <text class="banner-text">你有 {{pendingCount}} 个面试邀请待确认，记得及时回复企业 →</text>
+        </view>
+
+        <view class="tabs">
+            <view class="{{item.className}}" wx:for="{{tabs}}" wx:key="key" data-key="{{item.key}}" bindtap="setTab">{{item.text}}</view>
+        </view>
+
+        <view class="invite-card card" wx:for="{{filteredItems}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+            <view class="invite-top">
+                <view class="date-block">
+                    <text class="date-main">{{item.monthDay}}</text>
+                    <text class="date-sub">{{item.weekday}} {{item.time}}</text>
+                </view>
+                <view class="invite-main">
+                    <text class="invite-title">{{item.jobTitle}}</text>
+                    <text class="invite-company">{{item.company}} · {{item.salary}}</text>
+                    <text class="invite-mode">{{item.mode}} · {{item.personLabel}}：{{item.personName}}</text>
+                </view>
+                <text class="{{item.statusClass}}">{{item.statusText}}</text>
+            </view>
+
+            <view class="info-row" wx:if="{{item.showPlace}}">
+                <text class="info-label">地点/链接</text>
+                <text class="info-value">{{item.place}}</text>
+            </view>
+            <view class="nav-row" wx:if="{{item.showNavigate}}" catchtap="openMap" data-id="{{item.id}}">
+                <text class="nav-icon">◎</text>
+                <text class="nav-text">导航到达</text>
+                <text class="nav-arrow">›</text>
+            </view>
+            <view class="arrival-row done" wx:if="{{item.arrivalConfirmed}}">
+                <text class="arrival-icon">✓</text>
+                <text class="arrival-text">{{item.arrivalLabel}}</text>
+            </view>
+            <view class="arrival-row" wx:if="{{item.showConfirmArrival}}" catchtap="confirmArrival" data-id="{{item.id}}">
+                <text class="arrival-icon">◉</text>
+                <text class="arrival-text">确认到达面试地点</text>
+                <text class="nav-arrow">›</text>
+            </view>
+            <view class="info-row" wx:if="{{item.showContact}}">
+                <text class="info-label">联系人</text>
+                <text class="info-value">{{item.contact}}</text>
+            </view>
+            <view class="info-row" wx:if="{{item.showNote}}">
+                <text class="info-label">备注</text>
+                <text class="info-value">{{item.note}}</text>
+            </view>
+
+            <view class="card-actions" wx:if="{{item.showAccept}}">
+                <view class="action-btn ghost" catchtap="respond" data-id="{{item.id}}" data-answer="declined">婉拒</view>
+                <view class="action-btn solid" catchtap="respond" data-id="{{item.id}}" data-answer="accepted">接受邀请</view>
+            </view>
+            <view class="card-actions" wx:if="{{item.showRecruiterActions}}">
+                <view class="action-btn ghost" catchtap="goProgress" data-app="{{item.applicationId}}">查看投递进度</view>
+                <view class="action-btn ghost" catchtap="updateStatus" data-id="{{item.id}}" data-status="cancelled">取消邀请</view>
+                <view class="action-btn solid" catchtap="updateStatus" data-id="{{item.id}}" data-status="completed">标记完成</view>
+            </view>
+        </view>
+
+        <view class="empty-state" wx:if="{{empty}}">
+            <text class="empty-icon">○</text>
+            <text>{{emptyText}}</text>
+            <text class="empty-tip" wx:if="{{isRecruiter}}" bindtap="goReceived">去「收到的投递」邀请候选人 →</text>
+            <text class="empty-tip" wx:if="{{!isRecruiter}}" bindtap="goApplications">去看看我的投递 →</text>
+        </view>
+
+        <text class="foot-hint" wx:if="{{isRecruiter}}">在「收到的投递」里点「邀请面试」即可发出新邀请，候选人确认后你会收到消息。</text>
+        <text class="foot-hint" wx:if="{{!isRecruiter}}">收到邀请后请及时确认，企业会在消息里收到你的答复。</text>
+    </block>
+
+    <view class="detail-mask" wx:if="{{detail}}" bindtap="closeDetail">
+        <view class="detail-box" catchtap="noop">
+            <view class="detail-head">
+                <text class="detail-title">{{detail.jobTitle}}</text>
+                <text class="{{detail.statusClass}}">{{detail.statusText}}</text>
+            </view>
+            <text class="detail-company">{{detail.company}} · {{detail.salary}}</text>
+            <view class="detail-line">
+                <text class="detail-label">时间</text>
+                <text class="detail-value">{{detail.whenText}}</text>
+            </view>
+            <view class="detail-line">
+                <text class="detail-label">形式</text>
+                <text class="detail-value">{{detail.mode}}</text>
+            </view>
+            <view class="detail-line" wx:if="{{detail.showPlace}}">
+                <text class="detail-label">地点/链接</text>
+                <text class="detail-value">{{detail.place}}</text>
+            </view>
+            <view class="detail-nav" wx:if="{{detail.showNavigate}}" catchtap="openMap" data-id="{{detail.id}}">
+                <text class="detail-nav-icon">◎</text>
+                <text>导航到达面试地点</text>
+                <text class="nav-arrow">›</text>
+            </view>
+            <view class="detail-arrival done" wx:if="{{detail.arrivalConfirmed}}">
+                <text class="arrival-icon">✓</text>
+                <text>{{detail.arrivalLabel}}</text>
+            </view>
+            <view class="detail-arrival" wx:if="{{detail.showConfirmArrival}}" catchtap="confirmArrival" data-id="{{detail.id}}">
+                <text class="arrival-icon">◉</text>
+                <text>确认到达面试地点</text>
+                <text class="nav-arrow">›</text>
+            </view>
+            <view class="detail-line" wx:if="{{detail.showContact}}">
+                <text class="detail-label">联系人</text>
+                <text class="detail-value">{{detail.contact}}</text>
+            </view>
+            <view class="detail-line" wx:if="{{detail.showNote}}">
+                <text class="detail-label">备注</text>
+                <text class="detail-value">{{detail.note}}</text>
+            </view>
+            <view class="detail-line">
+                <text class="detail-label">{{detail.personLabel}}</text>
+                <text class="detail-value">{{detail.personName}}</text>
+            </view>
+
+            <view class="detail-links">
+                <text class="detail-link" catchtap="goJob" data-id="{{detail.jobId}}" data-job="{{detail.jobId}}">查看职位</text>
+                <text class="detail-link" catchtap="goProgress" data-app="{{detail.applicationId}}">投递进度</text>
+            </view>
+
+            <view class="detail-actions" wx:if="{{detail.showAccept}}">
+                <view class="detail-btn ghost" catchtap="respond" data-id="{{detail.id}}" data-answer="declined">婉拒邀请</view>
+                <view class="detail-btn solid" catchtap="respond" data-id="{{detail.id}}" data-answer="accepted">接受邀请</view>
+            </view>
+            <view class="detail-actions" wx:if="{{detail.showRecruiterActions}}">
+                <view class="detail-btn ghost" catchtap="updateStatus" data-id="{{detail.id}}" data-status="cancelled">取消邀请</view>
+                <view class="detail-btn solid" catchtap="updateStatus" data-id="{{detail.id}}" data-status="completed">标记完成</view>
+            </view>
+            <view class="detail-close" catchtap="closeDetail">关闭</view>
+        </view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

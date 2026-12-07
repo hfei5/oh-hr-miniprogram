@@ -1,0 +1,24 @@
+<view class="page agreement">
+    <view class="doc-head">
+        <text class="doc-title">{{title}}</text>
+        <text class="doc-subtitle">{{subtitle}}</text>
+        <text class="doc-update">{{updateText}}</text>
+    </view>
+
+    <view class="doc-switch">
+        <view class="switch-item {{userClass}}" data-mode="user" bindtap="switchMode">用户协议</view>
+        <view class="switch-item {{privacyClass}}" data-mode="privacy" bindtap="switchMode">隐私政策</view>
+    </view>
+
+    <view class="card doc-card" wx:for="{{sections}}" wx:key="heading">
+        <text class="section-heading">{{item.heading}}</text>
+        <text class="doc-paragraph" wx:for="{{item.paragraphs}}" wx:for-item="paragraph" wx:key="*this">{{paragraph}}</text>
+    </view>
+
+    <view class="doc-foot">鸿云人才 · 连接开源鸿蒙的技术人与好机会</view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

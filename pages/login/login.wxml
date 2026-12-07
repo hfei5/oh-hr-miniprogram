@@ -1,0 +1,83 @@
+<view class="page login">
+    <view class="login-hero">
+        <view class="hero-mark">鸿</view>
+        <text class="hero-name">鸿云人才</text>
+        <text class="hero-slogan">连接开源鸿蒙的技术人与好机会</text>
+    </view>
+
+    <view class="card login-card">
+        <view class="role-heading">选择你的身份</view>
+        <view class="role-picker">
+            <view class="role-option {{seekerRoleClass}}" data-role="seeker" bindtap="setRole">
+                <view class="role-opt-icon">求</view>
+                <view class="role-opt-main">
+                    <text class="role-opt-name">我是求职者</text>
+                    <text class="role-opt-desc">找岗位 · 投简历 · 看进展</text>
+                </view>
+                <view class="role-check" wx:if="{{role === 'seeker'}}">✓</view>
+            </view>
+            <view class="role-option {{recruiterRoleClass}}" data-role="recruiter" bindtap="setRole">
+                <view class="role-opt-icon recruiter">招</view>
+                <view class="role-opt-main">
+                    <text class="role-opt-name">我是招聘者</text>
+                    <text class="role-opt-desc">发职位 · 收投递 · 聊候选人</text>
+                </view>
+                <view class="role-check" wx:if="{{role === 'recruiter'}}">✓</view>
+            </view>
+        </view>
+        <text class="role-lock-hint">身份在首次注册时确定，登录后不可更改</text>
+
+        <view class="tabs">
+            <view class="tab {{phoneTabClass}}" data-mode="phone" bindtap="setMode">手机号登录</view>
+            <view class="tab {{demoTabClass}}" data-mode="demo" bindtap="setMode">演示账号</view>
+        </view>
+
+        <block wx:if="{{mode === 'phone'}}">
+            <view class="field">
+                <text class="field-label">手机号</text>
+                <input class="input" type="number" maxlength="11" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhoneInput" />
+            </view>
+            <view class="field">
+                <text class="field-label">验证码</text>
+                <view class="code-row">
+                    <input class="input code-input" type="number" maxlength="6" placeholder="6 位验证码" value="{{code}}" bindinput="onCodeInput" />
+                    <view class="code-btn {{codeBtnClass}}" bindtap="sendCode">{{codeBtnText}}</view>
+                </view>
+            </view>
+            <view class="primary-btn" bindtap="submitPhone">登录 / 注册</view>
+            <view class="divider"><text>或</text></view>
+            <view class="wechat-btn" bindtap="wechatLogin">微信一键登录</view>
+            <text class="hint">演示环境验证码为 123456，输入任意 6 位数字也可登录</text>
+        </block>
+
+        <block wx:else>
+            <text class="demo-title">一键体验演示账号</text>
+            <text class="demo-desc">两个账号数据互相隔离，可分别体验求职与招聘功能</text>
+            <view class="demo-card" wx:for="{{demos}}" wx:key="id" data-id="{{item.id}}" bindtap="demoLogin">
+                <view class="demo-avatar" style="background:{{item.color}}">{{item.first}}</view>
+                <view class="demo-main">
+                    <view class="demo-head">
+                        <text class="demo-name">{{item.name}}</text>
+                        <text class="demo-role">{{item.role}}</text>
+                    </view>
+                    <text class="demo-info">{{item.desc}}</text>
+                </view>
+                <text class="demo-arrow">›</text>
+            </view>
+        </block>
+
+        <view class="local-data-link" bindtap="goLocalManager">忘记账号 / 清理本机岗位 →</view>
+    </view>
+
+    <view class="login-foot">
+        <text>登录即表示同意</text>
+        <text class="link" bindtap="goAgreement" data-mode="user">《用户协议》</text>
+        <text>与</text>
+        <text class="link" bindtap="goAgreement" data-mode="privacy">《隐私政策》</text>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

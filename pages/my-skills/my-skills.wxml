@@ -1,0 +1,74 @@
+<view class="page my-skills">
+    <view class="intro">
+        <text class="intro-title">我的技能方向</text>
+        <text class="intro-desc">自己选择擅长的技术方向，首页会优先推荐匹配的职位</text>
+    </view>
+
+    <view class="card login-card" wx:if="{{showLogin}}">
+        <text class="card-title">登录后设置你的技能方向</text>
+        <text class="card-desc">技能方向只属于你自己的账号，用于职位推荐与简历展示。</text>
+        <view class="primary-btn" bindtap="goLogin">去登录 / 注册</view>
+    </view>
+
+    <view class="card login-card" wx:if="{{showRolePrompt}}">
+        <text class="card-title">该功能面向求职者</text>
+        <text class="card-desc">招聘者请使用「职位管理」发布、编辑职位，或在「投递管理」里查看候选人。</text>
+        <view class="primary-btn" bindtap="goProfile">返回我的</view>
+    </view>
+
+    <block wx:if="{{showEditor}}">
+        <view class="card selected-card">
+            <view class="selected-head">
+                <text class="card-title">已选方向</text>
+                <text class="count-text">{{countText}}</text>
+            </view>
+            <text class="selected-text">{{selectedText}}</text>
+            <text class="card-desc">{{limitText}}</text>
+            <view class="clear-btn" bindtap="clearAll">清空选择</view>
+        </view>
+
+        <view class="card group-card" wx:for="{{groups}}" wx:key="key">
+            <view class="group-head">
+                <text class="card-title">{{item.title}}</text>
+                <text class="group-hint">{{item.hint}}</text>
+            </view>
+            <view class="chip-wrap">
+                <view class="skill-chip {{opt.chipClass}}" wx:for="{{item.options}}" wx:for-item="opt" wx:key="name" data-name="{{opt.name}}" bindtap="toggleSkill">
+                    <text class="chip-mark">{{opt.mark}}</text>
+                    <text>{{opt.name}}</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="card recommend-card" wx:if="{{showRecommend}}">
+            <view class="selected-head">
+                <text class="card-title">按你的方向推荐</text>
+                <text class="more-text" bindtap="goJobs">更多职位 →</text>
+            </view>
+            <view class="recommend-row" wx:for="{{recommendations}}" wx:key="id" data-id="{{item.id}}" bindtap="goJob">
+                <view class="recommend-main">
+                    <text class="recommend-title">{{item.title}}</text>
+                    <text class="recommend-meta">{{item.metaText}}</text>
+                    <text class="recommend-match">{{item.matchText}}</text>
+                </view>
+                <text class="recommend-salary">{{item.salary}}</text>
+            </view>
+        </view>
+
+        <view class="card empty-card" wx:if="{{showEmpty}}">
+            <text class="empty-icon">◎</text>
+            <text class="card-title">还没有选择技能方向</text>
+            <text class="card-desc">选好方向并保存后，这里会立刻出现匹配职位。</text>
+        </view>
+
+        <button class="primary-btn save-btn" disabled="{{saving}}" bindtap="save">保存技能方向</button>
+        <view class="foot-tip">保存后可在「我的」查看，也可以随时回来调整。</view>
+    </block>
+
+    <view class="foot-note">鸿云人才 · 连接开源鸿蒙的技术人与好机会</view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

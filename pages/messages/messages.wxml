@@ -1,0 +1,123 @@
+<view class="page messages tab-page">
+    <view class="login-prompt" wx:if="{{!loggedIn}}">
+        <text class="prompt-title">登录后查看消息</text>
+        <text class="prompt-desc">系统通知与企业沟通消息需要登录账号后才能查看</text>
+        <view class="prompt-btn" bindtap="goLogin">立即登录</view>
+    </view>
+
+    <block wx:else>
+    <view class="head">
+        <view>
+            <text class="head-title">消息</text>
+            <text class="head-desc">系统通知与企业沟通</text>
+        </view>
+        <view class="read-actions">
+            <text class="notify-link" bindtap="goNotifySettings">通知设置</text>
+            <text class="read-all" bindtap="readAll">全部已读</text>
+        </view>
+    </view>
+
+    <view class="filter-bar">
+        <view class="filter-trigger" bindtap="toggleFilter">
+            <text class="filter-icon">⌗</text>
+            <text>{{filterSummary}}</text>
+            <text class="filter-count" wx:if="{{showFilterCount}}">{{filterCount}}</text>
+            <text class="filter-arrow">{{filterArrowText}}</text>
+        </view>
+        <text class="filter-reset" wx:if="{{showFilterReset}}" bindtap="resetFilter">重置</text>
+    </view>
+
+    <view class="filter-panel" wx:if="{{showFilter}}">
+        <view class="filter-group">
+            <text class="filter-label">消息状态</text>
+            <view class="filter-options">
+                <view class="{{item.className}}" wx:for="{{statusViews}}" wx:key="key" data-key="{{item.key}}" bindtap="setStatusFilter">{{item.text}}</view>
+            </view>
+        </view>
+        <view class="filter-group">
+            <text class="filter-label">{{jobLabel}}</text>
+            <view class="filter-options">
+                <view class="{{item.className}}" wx:for="{{jobViews}}" wx:key="key" data-key="{{item.key}}" bindtap="setJobFilter">{{item.text}}</view>
+            </view>
+        </view>
+        <view class="filter-group">
+            <text class="filter-label">{{companyLabel}}</text>
+            <view class="filter-options">
+                <view class="{{item.className}}" wx:for="{{companyViews}}" wx:key="key" data-key="{{item.key}}" bindtap="setCompanyFilter">{{item.text}}</view>
+            </view>
+        </view>
+        <view class="filter-group">
+            <text class="filter-label">{{timeLabel}}</text>
+            <view class="filter-options">
+                <view class="{{item.className}}" wx:for="{{timeViews}}" wx:key="key" data-key="{{item.key}}" bindtap="setTimeFilter">{{item.text}}</view>
+            </view>
+        </view>
+        <view class="filter-group">
+            <text class="filter-label">{{extraLabel}}</text>
+            <view class="filter-options">
+                <view class="{{item.className}}" wx:for="{{extraViews}}" wx:key="key" data-key="{{item.key}}" bindtap="setExtraFilter">{{item.text}}</view>
+            </view>
+        </view>
+    </view>
+
+    <view class="tabs">
+        <view class="{{item.className}}" wx:for="{{tabViews}}" wx:key="key" data-key="{{item.key}}" bindtap="setTab">
+            {{item.text}}<text class="badge" wx:if="{{item.showBadge}}">{{item.badge}}</text>
+        </view>
+    </view>
+
+    <view class="message-card card" wx:for="{{filteredMessages}}" wx:key="id" data-id="{{item.id}}" bindtap="openMessage">
+        <view class="{{item.avatarClass}}">{{item.avatar}}</view>
+        <view class="message-main">
+            <view class="message-top">
+                <text class="message-title">{{item.title}}</text>
+                <text class="message-time">{{item.time}}</text>
+            </view>
+            <view class="message-second">
+                <text class="{{item.typeTagClass}}">{{item.typeText}}</text>
+                <text class="message-content">{{item.content}}</text>
+            </view>
+            <view class="message-job" wx:if="{{item.jobTitle}}">
+                <text class="job-name">{{item.jobTitle}}</text>
+                <text class="job-salary" wx:if="{{item.salary}}">{{item.salary}}</text>
+            </view>
+        </view>
+        <view class="message-right">
+            <view class="unread-dot" wx:if="{{item.unread}}"></view>
+            <text class="message-arrow" wx:if="{{item.isChat}}">›</text>
+        </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{filteredEmpty}}">
+        <text class="empty-icon">○</text>
+        <text>{{emptyText}}</text>
+    </view>
+
+    <view class="tip">投递职位后会自动生成企业会话，可在沟通消息中查看进展。</view>
+    </block>
+
+    <view class="detail-mask" wx:if="{{detailMessage}}" bindtap="closeDetail">
+        <view class="detail-box" catchtap="noop">
+            <text class="detail-title">{{detailMessage.title}}</text>
+            <text class="detail-time">{{detailMessage.time}}</text>
+            <text class="detail-content">{{detailMessage.content}}</text>
+            <view class="detail-actions" wx:if="{{detailMessage.showInterviewBtn}}">
+                <view class="detail-btn" bindtap="closeDetail">知道了</view>
+                <view class="detail-btn interview" bindtap="openInterview">查看面试邀请</view>
+            </view>
+            <view class="detail-btn" wx:if="{{detailMessage.showSingleBtn}}" bindtap="closeDetail">知道了</view>
+        </view>
+    </view>
+
+    <view class="cust-tabbar">
+        <view class="cust-tabbar-item" wx:for="{{tabItems}}" wx:key="key" data-key="{{item.key}}" bindtap="onTabTap">
+            <image class="cust-tabbar-icon" src="{{item.iconPath}}" mode="aspectFit"></image>
+            <text class="cust-tabbar-text {{item.textClass}}">{{item.text}}</text>
+        </view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

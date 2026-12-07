@@ -1,0 +1,211 @@
+<view class="page home tab-page">
+    <view class="topbar">
+        <view class="brand">
+            <view class="brand-mark">鸿</view>
+            <view class="brand-text">
+                <text class="brand-name">鸿云人才</text>
+                <text class="brand-slogan">聚集开源鸿蒙生态</text>
+            </view>
+        </view>
+        <view class="top-actions">
+            <view class="msg-btn" bindtap="goMessages">
+                <text class="msg-icon">✉</text>
+                <text class="msg-badge" wx:if="{{showUnread}}">{{unreadCount}}</text>
+            </view>
+            <view class="post-btn" bindtap="goAction">{{actionText}} <text class="post-arrow">↗</text></view>
+        </view>
+    </view>
+
+    <view class="welcome-strip">
+        <view class="welcome-main">
+            <text class="welcome-text">{{greetingText}}</text>
+            <text class="welcome-stat" wx:if="{{heroStatText}}">{{heroStatText}}</text>
+        </view>
+        <view class="welcome-login" wx:if="{{!loggedIn}}" bindtap="goLogin">去登录</view>
+        <view class="welcome-role" wx:else>{{roleLabel}}</view>
+    </view>
+
+    <!-- 招聘者工作台：招聘概览 → 招聘管理 → 待处理投递 → 近期面试，数字与入口只出现一次 -->
+    <block wx:if="{{isRecruiter}}">
+        <view class="section-head">
+            <text class="section-title">招聘概览</text>
+            <text class="section-sub">实时汇总</text>
+        </view>
+        <view class="stats card">
+            <view class="stat-item" wx:for="{{recruiterStats}}" wx:key="label">
+                <text class="stat-value">{{item.value}}</text>
+                <text class="stat-label">{{item.label}}</text>
+            </view>
+        </view>
+
+        <view class="section-head">
+            <view>
+                <text class="section-title">招聘管理</text>
+                <text class="section-sub">常用入口，点开即可处理（含面试日程与数据统计）</text>
+            </view>
+        </view>
+        <view class="manage-grid">
+            <view class="manage-card card" wx:for="{{manageEntries}}" wx:key="key" data-key="{{item.key}}" bindtap="goManage">
+                <view class="manage-icon">{{item.icon}}</view>
+                <view class="manage-main">
+                    <text class="manage-title">{{item.title}}</text>
+                    <text class="manage-desc">{{item.desc}}</text>
+                </view>
+                <view class="manage-count" wx:if="{{item.showCount}}">
+                    <text class="manage-count-value">{{item.countText}}</text>
+                    <text class="manage-count-label">{{item.countLabel}}</text>
+                </view>
+                <text class="manage-arrow">›</text>
+            </view>
+        </view>
+
+        <view class="section-head">
+            <view>
+                <text class="section-title">待处理投递</text>
+                <text class="section-sub">尽快查看简历并回复候选人</text>
+            </view>
+            <text class="section-more" bindtap="goPendingApplications">全部 →</text>
+        </view>
+
+        <view class="pending-card card" wx:for="{{pendingApps}}" wx:key="id" data-id="{{item.id}}" bindtap="goPendingApplications">
+            <view class="pending-top">
+                <view class="pending-avatar">{{item.avatarText}}</view>
+                <view class="pending-head-main">
+                    <view class="pending-name-line">
+                        <text class="pending-name">{{item.applicantName}}</text>
+                        <text class="pending-status {{item.statusClass}}">{{item.statusText}}</text>
+                    </view>
+                    <text class="pending-job">投递岗位：{{item.jobTitle}}</text>
+                    <text class="pending-meta">{{item.metaText}}</text>
+                </view>
+            </view>
+            <text class="pending-summary" wx:if="{{item.showSummary}}">{{item.summaryText}}</text>
+            <view class="pending-skills" wx:if="{{item.showSkills}}">
+                <text class="pending-skill" wx:for="{{item.skillTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+            </view>
+            <view class="pending-actions">
+                <text class="pending-act" data-id="{{item.id}}" data-action="resume" catchtap="handlePendingAction">看简历</text>
+                <text class="pending-act" data-id="{{item.id}}" data-action="greet" catchtap="handlePendingAction">打招呼</text>
+                <text class="pending-act" data-id="{{item.id}}" data-action="invite" catchtap="handlePendingAction" wx:if="{{item.showInvite}}">邀面试</text>
+                <text class="pending-act ghost" data-id="{{item.id}}" data-action="viewed" catchtap="handlePendingAction" wx:if="{{item.showViewed}}">标已看</text>
+            </view>
+        </view>
+        <view class="work-empty card" wx:if="{{showPendingEmpty}}">
+            <text>暂时没有待处理投递，发布职位后候选人会在这里出现。</text>
+        </view>
+
+        <view class="section-head" bindtap="goInterviews">
+            <view>
+                <text class="section-title">近期面试安排</text>
+                <text class="section-sub">已发出的邀请与候选人确认状态</text>
+            </view>
+            <text class="section-more">查看日程 →</text>
+        </view>
+
+        <view class="work-card card" wx:for="{{interviewItems}}" wx:key="id" bindtap="goInterviews">
+            <view class="work-main">
+                <text class="work-title">{{item.title}}</text>
+                <text class="work-meta">{{item.metaText}}</text>
+            </view>
+            <text class="work-badge cool">{{item.statusText}}</text>
+        </view>
+        <view class="work-empty card" wx:if="{{showInterviewEmpty}}">
+            <text>还没有面试安排，可在候选人管理里邀请候选人面试。</text>
+        </view>
+    </block>
+
+    <!-- 求职者首页：搜索、技能方向、企业与职位推荐 -->
+    <block wx:if="{{!isRecruiter}}">
+        <view class="interview-banner" wx:if="{{showInterviewBanner}}" bindtap="goInterviews">
+            <text class="interview-banner-icon">面</text>
+            <text class="interview-banner-text">{{interviewBannerText}}</text>
+        </view>
+
+        <view class="search-bar" bindtap="goSearch">
+            <text class="search-icon">⌕</text>
+            <text class="search-placeholder">{{searchPlaceholder}}</text>
+            <view class="search-button">搜索</view>
+        </view>
+
+        <view class="hot-row">
+            <text class="hot-label">大家在看</text>
+            <view class="hot-chip" wx:for="{{hotKeywords}}" wx:key="key" data-keyword="{{item.text}}" bindtap="goHot">{{item.text}}</view>
+        </view>
+
+        <view class="banner">
+            <view class="banner-deco banner-deco-one"></view>
+            <view class="banner-deco banner-deco-two"></view>
+            <text class="banner-eyebrow">OPEN SOURCE · NEW POSSIBILITIES</text>
+            <text class="banner-title">让技术有方向</text>
+            <text class="banner-title">让人才有舞台</text>
+            <text class="banner-desc">从应用开发，到系统与万物互联</text>
+            <view class="banner-link" bindtap="goAllSkills">发现适合你的技术岗位 <text>→</text></view>
+            <view class="banner-chip">
+                <text class="chip-code">&lt;/&gt;</text>
+                <view class="chip-lines"><view></view><view></view><view></view></view>
+            </view>
+        </view>
+
+        <view class="entries">
+            <view class="entry" wx:for="{{entries}}" wx:key="key" data-index="{{index}}" bindtap="goEntry">
+                <view class="entry-icon" style="background:{{item.color}}">{{item.icon}}</view>
+                <text class="entry-text">{{item.text}}</text>
+            </view>
+        </view>
+
+        <view class="section-head">
+            <view>
+                <text class="section-title">探索技术方向</text>
+                <text class="section-sub">从擅长的技能开始</text>
+            </view>
+            <text class="section-more" bindtap="goAllSkills">全部 →</text>
+        </view>
+
+        <scroll-view class="skill-scroll" scroll-x enable-flex>
+            <view class="skill-card" wx:for="{{skills}}" wx:key="id" data-name="{{item.name}}" bindtap="goSkill">
+                <view class="skill-icon" style="background:{{item.color}}">{{item.icon}}</view>
+                <text class="skill-name">{{item.name}}</text>
+                <text class="skill-count">{{item.count}} 条公开线索</text>
+            </view>
+        </scroll-view>
+
+        <view class="section-head">
+            <view>
+                <text class="section-title">最新职位</text>
+                <text class="section-sub">最新发布与你的投递状态一目了然</text>
+            </view>
+            <text class="section-more" bindtap="goAllJobs">查看全部 →</text>
+        </view>
+
+        <view class="job-row card" wx:for="{{jobItems}}" wx:key="id" data-id="{{item.id}}" bindtap="goJob">
+            <view class="job-row-main">
+                <view class="job-title-line">
+                    <text class="job-title">{{item.title}}</text>
+                    <text class="job-badge {{item.badgeClass}}" wx:if="{{item.showBadge}}">{{item.badgeText}}</text>
+                </view>
+                <text class="job-meta">{{item.metaText}}</text>
+                <view class="job-tags">
+                    <text class="job-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+                </view>
+                <text class="job-posted" wx:if="{{item.showPosted}}">发布于 {{item.postedText}}</text>
+            </view>
+            <text class="job-salary">{{item.salary}}</text>
+        </view>
+
+        <view class="all-jobs-btn" bindtap="goAllJobs">浏览全部职位 →</view>
+    </block>
+
+    <view class="foot-note">鸿云人才 · 连接开源鸿蒙的技术人与好机会</view>
+
+    <view class="cust-tabbar">
+        <view class="cust-tabbar-item" wx:for="{{tabItems}}" wx:key="key" data-key="{{item.key}}" bindtap="onTabTap">
+            <image class="cust-tabbar-icon" src="{{item.iconPath}}" mode="aspectFit"></image>
+            <text class="cust-tabbar-text {{item.textClass}}">{{item.text}}</text>
+        </view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

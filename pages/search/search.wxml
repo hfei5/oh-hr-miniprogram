@@ -1,0 +1,63 @@
+<view class="page search">
+    <view class="search-bar">
+        <text class="search-icon">⌕</text>
+        <input class="search-input" placeholder="搜索职位、企业或技术技能" value="{{keyword}}" bindinput="handleInput" bindconfirm="handleConfirm" focus="true" />
+        <text class="clear" wx:if="{{keyword}}" bindtap="clearKeyword">×</text>
+        <view class="search-button" bindtap="handleConfirm">搜索</view>
+    </view>
+
+    <view class="hot-words" wx:if="{{!searched}}">
+        <view class="history-block" wx:if="{{showHistory}}">
+            <view class="history-head">
+                <text class="hot-title">搜索历史</text>
+                <text class="clear-history" bindtap="clearHistory">清空</text>
+            </view>
+            <view class="hot-list">
+                <text class="hot-chip" wx:for="{{searchHistory}}" wx:key="*this" data-keyword="{{item}}" bindtap="setHot">{{item}}</text>
+            </view>
+        </view>
+        <text class="hot-title">热门搜索</text>
+        <view class="hot-list">
+            <text class="hot-chip" wx:for="{{hotKeywords}}" wx:key="*this" data-keyword="{{item}}" bindtap="setHot">{{item}}</text>
+        </view>
+    </view>
+
+    <view wx:if="{{searched}}">
+        <view class="result-head"><text>职位（{{jobs.length}}）</text></view>
+        <view class="job-card card" wx:for="{{jobs}}" wx:key="id" data-id="{{item.id}}" bindtap="goJob">
+            <view class="job-card-head">
+                <text class="job-title">{{item.title}}</text>
+                <text class="job-salary">{{item.salary}}</text>
+            </view>
+            <text class="job-meta">{{item.company}} · {{item.city}} · {{item.experience}}</text>
+        </view>
+
+        <view class="result-head"><text>企业（{{companies.length}}）</text></view>
+        <view class="company-card card" wx:for="{{companies}}" wx:key="id" data-id="{{item.id}}" bindtap="goCompany">
+            <image class="company-logo company-logo-img" wx:if="{{item.hasLogo}}" src="{{item.logoUrl}}" mode="aspectFill"></image>
+            <view class="company-logo" wx:else>{{item.logoText}}</view>
+            <view class="company-info">
+                <text class="company-name">{{item.name}}</text>
+                <text class="company-desc">{{item.industry}} · {{item.city}}</text>
+            </view>
+            <text class="arrow">›</text>
+        </view>
+
+        <view class="result-head"><text>技术方向（{{skills.length}}）</text></view>
+        <view class="skill-card card" wx:for="{{skills}}" wx:key="id" data-name="{{item.name}}" bindtap="goSkill">
+            <text class="skill-name">{{item.name}}</text>
+            <text class="skill-desc">{{item.desc}}</text>
+        </view>
+
+        <view class="empty-state" wx:if="{{jobs.length === 0 && companies.length === 0 && skills.length === 0}}">
+            <text class="empty-icon">○</text>
+            <text>没有找到相关结果</text>
+            <text class="empty-tip">试试其他关键词</text>
+        </view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

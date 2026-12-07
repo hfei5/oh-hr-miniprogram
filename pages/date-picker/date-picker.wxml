@@ -1,0 +1,49 @@
+<view class="date-page">
+    <view class="date-intro">
+        <text class="intro-title">选择招聘截止日期</text>
+        <text class="intro-desc">翻月份选任意一天，也可以设为长期有效</text>
+    </view>
+
+    <view class="card calendar-card">
+        <view class="calendar-head">
+            <text class="month-arrow" bindtap="prevMonth">‹</text>
+            <text class="month-text">{{monthText}}</text>
+            <text class="month-arrow" bindtap="nextMonth">›</text>
+        </view>
+
+        <view class="week-row">
+            <text class="week-label" wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+        </view>
+
+        <view class="week-row" wx:for="{{weeks}}" wx:for-item="week" wx:key="index">
+            <view class="{{item.itemClass}}" wx:for="{{week.days}}" wx:for-item="item" wx:key="value" data-value="{{item.value}}" bindtap="selectDay">
+                <text>{{item.day}}</text>
+            </view>
+        </view>
+
+        <view class="calendar-foot">
+            <text class="selected-label">已选日期</text>
+            <text class="selected-value">{{selectedText}}</text>
+        </view>
+    </view>
+
+    <view class="quick-card">
+        <view class="quick-item" bindtap="selectToday">
+            <text class="quick-title">选择今天</text>
+            <text class="quick-desc">{{todayText}}</text>
+        </view>
+        <view class="quick-item" bindtap="selectLongTerm">
+            <text class="quick-title">长期有效</text>
+            <text class="quick-desc">不设置具体截止日</text>
+        </view>
+    </view>
+</view>
+
+<view class="bottom-bar">
+    <view class="confirm-btn" bindtap="confirmDate">{{confirmText}}</view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

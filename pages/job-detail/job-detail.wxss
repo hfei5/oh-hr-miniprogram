@@ -1,0 +1,484 @@
+.detail {
+    padding-bottom: 160rpx;
+}
+
+.detail-head {
+    position: relative;
+    padding: 32rpx;
+}
+
+.share-entry {
+    position: absolute;
+    right: 28rpx;
+    top: 28rpx;
+    display: flex;
+    align-items: center;
+    padding: 10rpx 20rpx;
+    border-radius: 999rpx;
+    background: #eaf4f2;
+    color: #0b6b68;
+    font-size: 22rpx;
+    font-weight: 600;
+}
+
+.share-entry-icon {
+    font-size: 24rpx;
+    margin-right: 6rpx;
+}
+
+.job-title {
+    display: block;
+    padding-right: 130rpx;
+    font-size: 38rpx;
+    font-weight: 700;
+    color: #162b2a;
+    line-height: 1.35;
+}
+
+.salary-line {
+    display: flex;
+    align-items: baseline;
+    margin-top: 16rpx;
+}
+
+.job-salary {
+    color: #c2662e;
+    font-size: 34rpx;
+    font-weight: 700;
+    margin-right: 20rpx;
+}
+
+.job-meta {
+    color: #7f918f;
+    font-size: 23rpx;
+}
+
+.job-tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 20rpx;
+}
+
+.job-tag {
+    padding: 8rpx 16rpx;
+    margin-right: 12rpx;
+    margin-bottom: 8rpx;
+    border-radius: 8rpx;
+    background: #eef5f4;
+    color: #0b6b68;
+    font-size: 21rpx;
+}
+
+.detail-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28rpx;
+    padding-top: 24rpx;
+    border-top: 2rpx solid #f0f3f2;
+}
+
+.detail-stats view {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-num {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #162b2a;
+}
+
+.stat-label {
+    margin-top: 8rpx;
+    font-size: 20rpx;
+    color: #9aa8a6;
+}
+
+.section {
+    margin-top: 16rpx;
+    padding: 30rpx 32rpx;
+}
+
+.section-heading {
+    font-size: 28rpx;
+    font-weight: 700;
+    color: #162b2a;
+}
+
+.paragraph {
+    display: block;
+    margin-top: 16rpx;
+    color: #536966;
+    font-size: 26rpx;
+    line-height: 1.8;
+}
+
+.job-map {
+    width: 100%;
+    height: 360rpx;
+    margin-top: 20rpx;
+    border-radius: 14rpx;
+    background: #eef2f1;
+}
+
+.map-nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 72rpx;
+    margin-top: 16rpx;
+    border-radius: 999rpx;
+    background: #e7f1f0;
+    color: #0b6b68;
+    font-size: 25rpx;
+    font-weight: 600;
+}
+
+.location-only-tip {
+    display: block;
+    margin-top: 12rpx;
+    color: #a3b0ae;
+    font-size: 21rpx;
+}
+
+.company-card {
+    display: flex;
+    align-items: center;
+    margin-top: 16rpx;
+}
+
+.company-logo {
+    width: 76rpx;
+    height: 76rpx;
+    border-radius: 18rpx;
+    background: #e6f2f1;
+    color: #0b6b68;
+    font-size: 32rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.company-logo-img {
+    background: #f0f5f4;
+}
+
+.company-info {
+    display: flex;
+    flex-direction: column;
+    margin-left: 18rpx;
+    flex: 1;
+}
+
+.company-name {
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.company-desc {
+    margin-top: 8rpx;
+    font-size: 21rpx;
+    color: #93a1a0;
+}
+
+.arrow {
+    font-size: 40rpx;
+    color: #b8c7c5;
+}
+
+.tip-card {
+    margin-top: 20rpx;
+    padding: 20rpx 24rpx;
+    border-radius: 16rpx;
+    background: #eaf4f2;
+    color: #547570;
+    font-size: 22rpx;
+    line-height: 1.6;
+}
+
+.report-entry {
+    margin-top: 20rpx;
+    padding: 20rpx 24rpx;
+    border-radius: 16rpx;
+    background: #ffffff;
+    color: #93a1a0;
+    font-size: 22rpx;
+    text-align: center;
+}
+
+.offline-tip-card {
+    margin-top: 16rpx;
+    padding: 20rpx 24rpx;
+    border-radius: 16rpx;
+    background: #fdf1e6;
+    border: 2rpx solid #f2ddc7;
+    color: #a2694f;
+    font-size: 22rpx;
+    line-height: 1.6;
+}
+
+/* 招聘者查看职位详情：不可投递/收藏，给出说明 */
+.owner-tip-card {
+    margin-top: 16rpx;
+    padding: 20rpx 24rpx;
+    border-radius: 16rpx;
+    background: #eef2f1;
+    border: 2rpx solid #dde6e4;
+    color: #5c706e;
+    font-size: 22rpx;
+    line-height: 1.6;
+}
+
+.apply-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18rpx 28rpx calc(18rpx + env(safe-area-inset-bottom));
+    background: #ffffff;
+    border-top: 2rpx solid #edf2f1;
+    box-shadow: 0 -6rpx 20rpx rgba(18, 74, 72, 0.04);
+}
+
+.apply-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.apply-company {
+    font-size: 24rpx;
+    color: #536966;
+}
+
+.apply-salary {
+    margin-top: 6rpx;
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #c2662e;
+}
+
+.favorite-btn {
+    padding: 18rpx 30rpx;
+    margin-left: auto;
+    margin-right: 16rpx;
+    border-radius: 999rpx;
+    border: 2rpx solid #c9d9d7;
+    color: #536966;
+    font-size: 26rpx;
+    font-weight: 600;
+}
+
+.favorite-btn.active {
+    border-color: #d9832f;
+    background: #fdf3e8;
+    color: #c2662e;
+}
+
+.apply-btn {
+    padding: 20rpx 56rpx;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.apply-btn.disabled {
+    background: #b9cbc9;
+}
+
+.share-mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    background: rgba(12, 34, 33, 0.55);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.share-box {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 40rpx 36rpx calc(40rpx + env(safe-area-inset-bottom));
+    border-radius: 32rpx 32rpx 0 0;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+.share-heading {
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #142c2b;
+}
+
+.share-sub {
+    margin-top: 8rpx;
+    font-size: 23rpx;
+    color: #8a9e9b;
+}
+
+.share-preview {
+    margin-top: 28rpx;
+    padding: 26rpx;
+    border-radius: 18rpx;
+    background: #f2f8f7;
+    border: 2rpx solid #dcebe9;
+    display: flex;
+    flex-direction: column;
+}
+
+.share-job-title {
+    font-size: 27rpx;
+    font-weight: 700;
+    color: #0b4f4c;
+    margin-bottom: 14rpx;
+}
+
+.share-copy-text {
+    font-size: 23rpx;
+    line-height: 1.7;
+    color: #536966;
+}
+
+.share-primary {
+    margin-top: 28rpx;
+    padding: 20rpx 0;
+    border: none;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.share-primary::after {
+    border: none;
+}
+
+.share-secondary {
+    margin-top: 16rpx;
+    padding: 18rpx 0;
+    border: 2rpx solid #cfe0de;
+    border-radius: 999rpx;
+    color: #0b6b68;
+    font-size: 26rpx;
+    text-align: center;
+}
+
+.share-foot {
+    margin-top: 20rpx;
+    font-size: 21rpx;
+    line-height: 1.6;
+    color: #9aaba9;
+}
+
+.share-close {
+    margin-top: 20rpx;
+    padding: 12rpx 0;
+    text-align: center;
+    font-size: 25rpx;
+    color: #8a9e9b;
+}
+
+/* 投递成功后：底部继续沟通 + 成功反馈卡 */
+.continue-chat-btn {
+    margin-left: 12rpx;
+    padding: 20rpx 32rpx;
+    background: #0b6b68;
+}
+
+.apply-success-mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48rpx;
+    background: rgba(12, 32, 31, 0.45);
+}
+
+.apply-success-box {
+    width: 100%;
+    max-width: 620rpx;
+    padding: 40rpx 32rpx 28rpx;
+    border-radius: 20rpx;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.apply-success-icon {
+    width: 88rpx;
+    height: 88rpx;
+    border-radius: 50%;
+    background: #e5f1ef;
+    color: #0b6b68;
+    font-size: 44rpx;
+    line-height: 88rpx;
+    text-align: center;
+}
+
+.apply-success-title {
+    margin-top: 20rpx;
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #162b2a;
+}
+
+.apply-success-desc {
+    margin-top: 14rpx;
+    font-size: 23rpx;
+    line-height: 1.7;
+    color: #718482;
+    text-align: center;
+}
+
+.apply-success-actions {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    margin-top: 28rpx;
+}
+
+.apply-success-btn {
+    flex: 1;
+    padding: 18rpx 0;
+    margin-left: 16rpx;
+    border-radius: 999rpx;
+    background: #edf4f3;
+    color: #0b6b68;
+    font-size: 25rpx;
+    text-align: center;
+}
+
+.apply-success-btn:first-child {
+    margin-left: 0;
+}
+
+.apply-success-btn.primary {
+    background: #0b6b68;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.apply-success-close {
+    margin-top: 24rpx;
+    font-size: 23rpx;
+    color: #8a9998;
+}

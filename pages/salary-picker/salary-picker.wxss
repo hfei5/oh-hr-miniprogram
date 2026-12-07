@@ -1,0 +1,179 @@
+.salary-page {
+    padding: 24rpx 28rpx 180rpx;
+}
+
+.salary-intro {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24rpx;
+}
+
+.intro-title {
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #183330;
+}
+
+.intro-desc {
+    margin-top: 10rpx;
+    font-size: 23rpx;
+    color: #8a9998;
+}
+
+.card {
+    background: #ffffff;
+    border: 2rpx solid #e8efee;
+    border-radius: 20rpx;
+    padding: 28rpx;
+}
+
+.range-card {
+    margin-bottom: 24rpx;
+}
+
+.range-row {
+    display: flex;
+    align-items: flex-end;
+}
+
+.range-cell {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.range-label {
+    font-size: 24rpx;
+    color: #405957;
+    font-weight: 600;
+    margin-bottom: 12rpx;
+}
+
+.range-input {
+    width: 100%;
+    min-height: 80rpx;
+    padding: 14rpx 18rpx;
+    box-sizing: border-box;
+    background: #f7faf9;
+    border: 2rpx solid #e7eeed;
+    border-radius: 12rpx;
+    font-size: 28rpx;
+    color: #162b2a;
+}
+
+.range-dash {
+    width: 44rpx;
+    text-align: center;
+    font-size: 32rpx;
+    color: #8a9998;
+    padding-bottom: 18rpx;
+}
+
+.unit-title {
+    display: block;
+    margin: 28rpx 0 14rpx;
+    font-size: 24rpx;
+    color: #405957;
+    font-weight: 600;
+}
+
+.unit-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.unit-chip {
+    min-width: 150rpx;
+    margin: 0 16rpx 12rpx 0;
+    padding: 18rpx 22rpx;
+    text-align: center;
+    background: #f7faf9;
+    border: 2rpx solid #e7eeed;
+    border-radius: 12rpx;
+    font-size: 25rpx;
+    color: #405957;
+}
+
+.unit-chip-active {
+    background: #e2f1ef;
+    border-color: #0b6b68;
+    color: #0b6b68;
+    font-weight: 700;
+}
+
+.result-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24rpx;
+    padding: 20rpx 22rpx;
+    background: #f1f7f6;
+    border-radius: 12rpx;
+}
+
+.result-label {
+    font-size: 24rpx;
+    color: #8a9998;
+}
+
+.result-value {
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #0b6b68;
+}
+
+.range-tip {
+    display: block;
+    margin-top: 16rpx;
+    font-size: 21rpx;
+    color: #a3b0ae;
+    line-height: 1.6;
+}
+
+.negotiable-card {
+    display: flex;
+    flex-direction: column;
+    padding: 26rpx 28rpx;
+    background: #ffffff;
+    border: 2rpx solid #e8efee;
+    border-radius: 20rpx;
+}
+
+.negotiable-title {
+    font-size: 26rpx;
+    color: #183330;
+    font-weight: 600;
+}
+
+.negotiable-desc {
+    margin-top: 8rpx;
+    font-size: 21rpx;
+    color: #8a9998;
+}
+
+.bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 16rpx 28rpx 28rpx;
+    background: #ffffff;
+    border-top: 2rpx solid #eef2f1;
+    z-index: 100;
+}
+
+.confirm-btn {
+    height: 88rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 88rpx;
+    box-sizing: border-box;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 27rpx;
+    font-weight: 600;
+}

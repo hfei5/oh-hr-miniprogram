@@ -1,0 +1,119 @@
+<view class="page admin-page">
+    <view class="admin-hero">
+        <view class="hero-row">
+            <view class="hero-avatar">管</view>
+            <view class="hero-main">
+                <text class="hero-title">平台管理后台</text>
+                <text class="hero-sub">举报与客服反馈处置 · 管理员专属页面</text>
+            </view>
+            <view class="logout-btn" bindtap="logout">退出登录</view>
+        </view>
+        <view class="hero-tags">
+            <text class="hero-tag">身份：平台管理员</text>
+            <text class="hero-tag ghost">仅此页面可操作</text>
+        </view>
+    </view>
+
+    <view class="card no-permission-card" wx:if="{{noPermission}}">
+        <text class="no-permission-title">无处置权限</text>
+        <text class="no-permission-desc">举报处置仅平台管理员可操作，请切换到「平台管理员」演示账号后再进入。</text>
+        <view class="outline-btn" bindtap="goLogin">切换管理员账号</view>
+    </view>
+
+    <block wx:if="{{!noPermission}}">
+    <view class="section-label">处理概览</view>
+    <view class="card stat-card">
+        <view class="stat-item">
+            <text class="stat-num">{{totalCount}}</text>
+            <text class="stat-label">全部</text>
+        </view>
+        <view class="stat-item">
+            <text class="stat-num warn">{{pendingCount}}</text>
+            <text class="stat-label">待处理</text>
+        </view>
+        <view class="stat-item">
+            <text class="stat-num doing">{{processingCount}}</text>
+            <text class="stat-label">处理中</text>
+        </view>
+        <view class="stat-item">
+            <text class="stat-num done">{{doneCount}}</text>
+            <text class="stat-label">已完成</text>
+        </view>
+    </view>
+
+    <view class="section-label">筛选条件</view>
+    <view class="card filter-card">
+        <text class="filter-title">类型</text>
+        <view class="filter-row">
+            <view class="{{item.className}}" wx:for="{{typeOptions}}" wx:key="key" data-key="{{item.key}}" bindtap="switchTypeFilter">{{item.text}}</view>
+        </view>
+        <text class="filter-title">状态</text>
+        <view class="filter-row">
+            <view class="{{item.className}}" wx:for="{{statusOptions}}" wx:key="key" data-key="{{item.key}}" bindtap="switchStatusFilter">{{item.text}}</view>
+        </view>
+    </view>
+
+    <view class="section-label">记录列表</view>
+    <view class="card item-card" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="viewDetail">
+        <view class="item-head">
+            <text class="item-type">{{item.typeText}}</text>
+            <text class="item-category">{{item.categoryText}}</text>
+            <text class="{{item.statusClass}}">{{item.statusText}}</text>
+        </view>
+        <text class="item-summary">{{item.summary}}</text>
+        <text class="item-target" wx:if="{{item.showTarget}}">{{item.targetText}}</text>
+        <view class="item-foot">
+            <text class="item-user">{{item.userText}}</text>
+            <text class="item-time">{{item.createdAt}}</text>
+        </view>
+    </view>
+
+    <view class="card empty-card" wx:if="{{!hasItems}}">
+        <text class="empty-title">暂无记录</text>
+        <text class="empty-desc">有新的反馈或举报后会显示在这里</text>
+    </view>
+
+    <view class="detail-mask" wx:if="{{showDetail}}" bindtap="closeDetail">
+        <view class="detail-box" catchtap="noop">
+            <view class="detail-head">
+                <text class="detail-title">{{detail.typeText}} · {{detail.categoryText}}</text>
+                <text class="detail-status">{{detail.statusText}}</text>
+            </view>
+            <text class="detail-label">提交人</text>
+            <text class="detail-value">{{detail.userText}}</text>
+            <text class="detail-label">举报对象</text>
+            <text class="detail-value">{{detail.targetText}}</text>
+            <text class="detail-label">内容</text>
+            <text class="detail-content">{{detail.content}}</text>
+            <view class="detail-images" wx:if="{{detail.showImages}}">
+                <image class="detail-image" wx:for="{{detail.images}}" wx:key="*this" src="{{item}}" mode="aspectFill"></image>
+            </view>
+            <text class="detail-label">提交时间</text>
+            <text class="detail-value">{{detail.createdAt}}</text>
+            <text class="detail-label">处理回复</text>
+            <textarea class="reply-input" value="{{reply}}" maxlength="300" placeholder="填写处理结果，会同步给提交人" bindinput="onReplyInput"></textarea>
+            <view class="action-row">
+                <view class="action-btn" data-status="processing" bindtap="setStatus">标记处理中</view>
+                <view class="action-btn primary" data-status="resolved" bindtap="setStatus">已回复</view>
+                <view class="action-btn" data-status="rejected" bindtap="setStatus">驳回</view>
+            </view>
+            <view class="action-row" wx:if="{{detail.canOfflineJob}}">
+                <view class="action-btn danger" bindtap="offlineJob">下架涉事职位</view>
+            </view>
+            <view class="action-row" wx:if="{{detail.canBanUser}}">
+                <view class="action-btn danger" bindtap="banUser">封禁被举报账号</view>
+            </view>
+            <view class="primary-btn detail-close" bindtap="closeDetail">关闭</view>
+        </view>
+    </view>
+
+    <view class="admin-logout-footer" bindtap="logout">
+        <text>退出管理员登录</text>
+    </view>
+    </block>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

@@ -1,0 +1,263 @@
+.invite-page {
+    padding-bottom: 80rpx;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 20rpx;
+    padding: 28rpx;
+    margin-bottom: 20rpx;
+    box-shadow: 0 4rpx 18rpx rgba(18, 74, 72, 0.04);
+}
+
+.prompt-title {
+    display: block;
+    font-size: 31rpx;
+    font-weight: 700;
+    color: #142c2b;
+}
+
+.prompt-desc {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 24rpx;
+    line-height: 1.75;
+    color: #6d8482;
+}
+
+.outline-btn {
+    margin-top: 20rpx;
+    padding: 20rpx 0;
+    border-radius: 999rpx;
+    border: 2rpx solid #cfe2e0;
+    color: #0b6b68;
+    font-size: 26rpx;
+    text-align: center;
+}
+
+.primary-btn {
+    padding: 24rpx 0;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 28rpx;
+    font-weight: 600;
+    text-align: center;
+}
+
+.job-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.job-title {
+    flex: 1;
+    padding-right: 14rpx;
+    font-size: 29rpx;
+    font-weight: 700;
+    color: #142c2b;
+}
+
+.job-salary {
+    color: #c2662e;
+    font-size: 26rpx;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.job-meta {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 22rpx;
+    color: #8a9998;
+}
+
+.candidate-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.card-title {
+    font-size: 28rpx;
+    font-weight: 700;
+    color: #142c2b;
+}
+
+.resume-percent {
+    font-size: 21rpx;
+    color: #0b6b68;
+}
+
+.candidate-name {
+    display: block;
+    margin-top: 20rpx;
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #142c2b;
+}
+
+.candidate-intent {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: #0b6b68;
+}
+
+.candidate-contact,
+.candidate-skills {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 22rpx;
+    color: #8a9998;
+}
+
+.candidate-link {
+    display: block;
+    margin-top: 20rpx;
+    font-size: 23rpx;
+    color: #0b6b68;
+}
+
+.form-row {
+    margin-top: 24rpx;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 12rpx;
+    font-size: 23rpx;
+    color: #6d8482;
+}
+
+.picker-value {
+    padding: 20rpx;
+    border-radius: 14rpx;
+    background: #f5f9f8;
+    border: 2rpx solid #e3ebea;
+    font-size: 27rpx;
+    color: #203936;
+}
+
+.form-field {
+    margin-top: 24rpx;
+}
+
+.mode-row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.mode-chip {
+    padding: 14rpx 26rpx;
+    margin: 0 12rpx 12rpx 0;
+    border-radius: 999rpx;
+    background: #f0f5f4;
+    color: #6d8482;
+    font-size: 23rpx;
+}
+
+.mode-chip.active {
+    background: #0b6b68;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.field-input,
+.note-input,
+.place-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20rpx;
+    border-radius: 14rpx;
+    background: #f5f9f8;
+    border: 2rpx solid #e3ebea;
+    font-size: 26rpx;
+    color: #203936;
+}
+
+/* 地点常含会议号+地址，键盘弹起时单行 input 会被截断，改为多行并留足高度 */
+.place-input {
+    min-height: 120rpx;
+    line-height: 1.6;
+}
+
+.note-input {
+    height: 160rpx;
+    line-height: 1.7;
+}
+
+.preview-toggle {
+    padding: 8rpx 0 20rpx;
+    text-align: center;
+    font-size: 24rpx;
+    color: #0b6b68;
+}
+
+.preview-text {
+    display: block;
+    margin-top: 18rpx;
+    padding: 22rpx;
+    border-radius: 14rpx;
+    background: #f5f9f8;
+    font-size: 23rpx;
+    line-height: 1.8;
+    color: #405c59;
+    white-space: pre-line;
+}
+
+.preview-note {
+    display: block;
+    margin-top: 16rpx;
+    font-size: 21rpx;
+    color: #a6b5b3;
+}
+
+.submit-btn {
+    margin-top: 10rpx;
+}
+
+.foot-hint {
+    display: block;
+    margin-top: 22rpx;
+    text-align: center;
+    font-size: 21rpx;
+    line-height: 1.7;
+    color: #a6b5b3;
+}
+
+.location-row {
+    display: flex;
+    align-items: center;
+    margin-top: 12rpx;
+}
+
+.location-btn {
+    padding: 10rpx 24rpx;
+    border-radius: 999rpx;
+    background: #e7f3f1;
+    color: #0b6b68;
+    font-size: 23rpx;
+}
+
+.location-clear {
+    margin-left: 24rpx;
+    font-size: 22rpx;
+    color: #93a3a1;
+}
+
+.location-picked {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 21rpx;
+    color: #0b6b68;
+}
+
+.location-hint {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 21rpx;
+    line-height: 1.6;
+    color: #a6b5b3;
+}

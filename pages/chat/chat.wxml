@@ -1,0 +1,62 @@
+<view class="chat-page">
+    <view class="peer-bar">
+        <view class="peer-avatar">{{peerShort}}</view>
+        <view class="peer-info">
+            <text class="peer-name">{{peerName}}</text>
+            <text class="peer-status">{{peerStatus}}</text>
+        </view>
+        <text class="peer-resume" wx:if="{{showResumeTool}}" bindtap="sendResume">发简历</text>
+        <text class="peer-report" bindtap="reportPeer">举报</text>
+    </view>
+
+    <scroll-view class="chat-list" scroll-y scroll-into-view="{{lastId}}">
+        <view class="chat-tip">{{chatTip}}</view>
+        <view class="{{item.msgClass}}" wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}">
+            <view class="msg-avatar" wx:if="{{item.from === 'peer'}}">{{peerShort}}</view>
+            <view class="msg-body">
+                <view class="{{item.bubbleClass}}">
+                    <text>{{item.content}}</text>
+                    <view class="resume-card-link" wx:if="{{item.showResumeCard}}" data-id="{{item.resumeMsgId}}" bindtap="viewChatResume">
+                        <text class="resume-card-meta">{{item.resumeCardMeta}}</text>
+                        <text class="resume-card-action">查看完整简历 →</text>
+                    </view>
+                    <view class="resume-request-card" wx:if="{{item.showResumeRequestButton}}">
+                        <text class="resume-request-title">对方想看你的简历</text>
+                        <text class="resume-request-btn" bindtap="sendResumeFromRequest">一键发简历 →</text>
+                    </view>
+                    <text class="resume-request-hint" wx:if="{{item.showResumeRequestHint}}">已索要简历，等待对方发送</text>
+                </view>
+                <text class="msg-time">{{item.time}}</text>
+            </view>
+            <view class="msg-avatar mine-avatar" wx:if="{{item.from === 'me'}}">我</view>
+        </view>
+    </scroll-view>
+
+    <view class="recruiter-tools" wx:if="{{isRecruiter}}">
+        <view class="tool-chip" bindtap="sendJobCard">职位卡片</view>
+        <view class="tool-chip" bindtap="requestResume">索要简历</view>
+        <view class="tool-chip" bindtap="sendInterviewInvite">面试邀请</view>
+        <view class="tool-chip" bindtap="viewResume">查看简历</view>
+    </view>
+
+    <view class="seeker-tools" wx:if="{{showResumeTool}}">
+        <view class="tool-chip" bindtap="sendResume">发简历</view>
+    </view>
+
+    <view class="quick-reply-bar" wx:if="{{showQuickReplies}}">
+        <text class="quick-reply-label">快捷</text>
+        <scroll-view class="quick-reply-row" scroll-x>
+            <view class="quick-reply-chip" wx:for="{{quickReplyItems}}" wx:key="index" data-index="{{item.index}}" bindtap="quickReply">{{item.text}}</view>
+        </scroll-view>
+    </view>
+
+    <view class="input-bar">
+        <input class="chat-input" placeholder="输入消息..." value="{{input}}" bindinput="handleInput" bindconfirm="send" confirm-type="send" />
+        <view class="send-btn" bindtap="send">发送</view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

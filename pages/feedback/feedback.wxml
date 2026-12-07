@@ -1,0 +1,110 @@
+<view class="page feedback-page">
+    <view class="login-prompt card" wx:if="{{!loggedIn}}">
+        <text class="prompt-title">登录后提交反馈</text>
+        <text class="prompt-desc">登录后可以提交客服反馈或违规举报，并在这里查看处理进度。</text>
+        <view class="primary-btn" bindtap="goLogin">立即登录</view>
+    </view>
+
+    <block wx:if="{{loggedIn}}">
+        <view class="type-switch card">
+            <view class="{{item.className}}" wx:for="{{typeViews}}" wx:key="key" data-key="{{item.key}}" bindtap="switchType">{{item.text}}</view>
+        </view>
+
+        <view class="view-switch">
+            <view class="{{item.className}}" wx:for="{{viewViews}}" wx:key="key" data-key="{{item.key}}" bindtap="switchView">{{item.text}}</view>
+        </view>
+
+        <block wx:if="{{currentView === 'form'}}">
+            <view class="card form-card">
+                <text class="card-title">{{categoryTitle}}</text>
+                <picker range="{{categoryOptions}}" range-key="text" value="{{categoryIndex}}" bindchange="onCategoryChange">
+                    <view class="picker-row">
+                        <text class="picker-label">分类</text>
+                        <text class="picker-value">{{categoryText}}</text>
+                        <text class="picker-arrow">›</text>
+                    </view>
+                </picker>
+            </view>
+
+            <view class="card form-card" wx:if="{{showTarget}}">
+                <text class="card-title">对象信息</text>
+                <text class="target-name">{{targetName}}</text>
+                <text class="form-hint">举报会附带该对象信息，方便平台核实。</text>
+            </view>
+
+            <view class="card form-card">
+                <text class="card-title">{{contentTitle}}</text>
+                <textarea class="content-input" value="{{content}}" maxlength="500" placeholder="{{contentPlaceholder}}" bindinput="onContentInput" />
+                <text class="input-count">{{contentLength}} / 500</text>
+            </view>
+
+            <view class="card form-card">
+                <text class="card-title">凭证图片（可选）</text>
+                <text class="form-hint">聊天截图、职位截图等，最多 3 张</text>
+                <view class="image-grid">
+                    <view class="image-box" wx:for="{{images}}" wx:key="*this">
+                        <image class="image-thumb" src="{{item}}" mode="aspectFill" data-index="{{index}}" bindtap="previewImage"></image>
+                        <text class="image-remove" data-index="{{index}}" bindtap="removeImage">×</text>
+                    </view>
+                    <view class="image-add" wx:if="{{canAddImage}}" bindtap="chooseImages">+</view>
+                </view>
+            </view>
+
+            <view class="primary-btn" bindtap="submit">{{submitText}}</view>
+            <text class="submit-hint" wx:if="{{showSubmitHint}}">已提交，可在「我的记录」查看处理进度</text>
+            <text class="foot-hint">请勿提交虚假举报，平台核实后会对违规行为进行处理。</text>
+        </block>
+
+        <block wx:if="{{currentView === 'records'}}">
+            <view class="record-filter-row">
+                <view class="{{item.className}}" wx:for="{{recordFilterViews}}" wx:key="key" data-key="{{item.key}}" bindtap="switchRecordFilter">{{item.text}}</view>
+            </view>
+            <view class="card record-card" wx:for="{{records}}" wx:key="id" data-id="{{item.id}}" bindtap="viewRecord">
+                <view class="record-head">
+                    <view class="record-head-left">
+                        <text class="record-type">{{item.typeText}}</text>
+                        <text class="record-category">{{item.categoryText}}</text>
+                    </view>
+                    <text class="{{item.statusClass}}">{{item.statusText}}</text>
+                </view>
+                <text class="record-summary">{{item.summary}}</text>
+                <text class="record-target" wx:if="{{item.targetText}}">{{item.targetText}}</text>
+                <text class="record-time">{{item.createdAt}}</text>
+            </view>
+            <view class="card empty-card" wx:if="{{!hasRecords}}">
+                <text class="empty-title">还没有提交记录</text>
+                <text class="empty-desc">遇到问题可以在「提交」里反馈或举报</text>
+                <view class="outline-btn" bindtap="goForm">去提交</view>
+            </view>
+        </block>
+        <view class="admin-entry" wx:if="{{isAdmin}}" bindtap="goAdmin">平台管理端 · 举报处置 ›</view>
+    </block>
+
+    <view class="detail-mask" wx:if="{{showRecordDetail}}" bindtap="closeRecord">
+        <view class="detail-box" catchtap="noop">
+            <view class="detail-head">
+                <text class="detail-title">{{detail.typeText}} · {{detail.categoryText}}</text>
+                <text class="detail-status">{{detail.statusText}}</text>
+            </view>
+            <text class="detail-field" wx:if="{{detail.showTarget}}">举报对象：{{detail.targetName}}</text>
+            <text class="detail-label">提交内容</text>
+            <text class="detail-content">{{detail.content}}</text>
+            <view class="detail-images" wx:if="{{detail.showImages}}">
+                <image class="detail-image" wx:for="{{detail.images}}" wx:key="*this" src="{{item}}" mode="aspectFill"></image>
+            </view>
+            <text class="detail-label">提交时间</text>
+            <text class="detail-value">{{detail.createdAt}}</text>
+            <block wx:if="{{detail.showReply}}">
+                <text class="detail-label">平台回复</text>
+                <text class="detail-content">{{detail.reply}}</text>
+            </block>
+            <text class="detail-foot" wx:else>平台正在处理，请耐心等待</text>
+            <view class="primary-btn detail-close" bindtap="closeRecord">关闭</view>
+        </view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

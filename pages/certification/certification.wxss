@@ -1,0 +1,228 @@
+.cert-page .card {
+    margin-bottom: 20rpx;
+}
+
+.login-prompt,
+.role-prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60rpx 36rpx;
+}
+
+.prompt-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    margin-bottom: 16rpx;
+}
+
+.prompt-desc {
+    font-size: 24rpx;
+    color: #6f807e;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.prompt-btn {
+    margin-top: 28rpx;
+    padding: 16rpx 48rpx;
+    background: #0b6b68;
+    color: #fff;
+    border-radius: 999rpx;
+    font-size: 26rpx;
+}
+
+.cert-hero {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-eyebrow {
+    font-size: 20rpx;
+    letter-spacing: 3rpx;
+    color: #0b6b68;
+    font-weight: 700;
+}
+
+.hero-title {
+    margin-top: 10rpx;
+    font-size: 38rpx;
+    font-weight: 800;
+}
+
+.hero-desc {
+    margin-top: 12rpx;
+    font-size: 23rpx;
+    color: #6f807e;
+    line-height: 1.6;
+}
+
+.progress-track {
+    margin-top: 26rpx;
+    height: 12rpx;
+    border-radius: 999rpx;
+    background: #eef4f3;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #0b6b68;
+    border-radius: 999rpx;
+}
+
+.progress-text {
+    margin-top: 12rpx;
+    font-size: 21rpx;
+    color: #0b6b68;
+}
+
+.status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20rpx 0;
+    border-bottom: 2rpx solid #f0f4f3;
+}
+
+.status-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.status-name {
+    font-size: 27rpx;
+    font-weight: 600;
+}
+
+.status-desc {
+    margin-top: 6rpx;
+    font-size: 21rpx;
+    color: #93a1a0;
+}
+
+.status-badge {
+    padding: 8rpx 18rpx;
+    border-radius: 999rpx;
+    font-size: 21rpx;
+}
+
+.badge-on {
+    background: #e4f4ef;
+    color: #0a7d5a;
+}
+
+.badge-off {
+    background: #f2f4f4;
+    color: #8b9695;
+}
+
+.submit-note {
+    display: block;
+    margin-top: 16rpx;
+    font-size: 20rpx;
+    color: #93a1a0;
+}
+
+.form-title {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 700;
+    margin-bottom: 20rpx;
+}
+
+.form-label {
+    display: block;
+    font-size: 23rpx;
+    color: #5d6f6d;
+    margin: 22rpx 0 10rpx;
+}
+
+.radio-row {
+    display: flex;
+    flex-direction: row;
+}
+
+.radio-chip {
+    padding: 14rpx 32rpx;
+    margin-right: 16rpx;
+    border-radius: 999rpx;
+    background: #f2f5f4;
+    color: #6f807e;
+    font-size: 24rpx;
+    border: 2rpx solid transparent;
+}
+
+.radio-chip.on {
+    background: #e7f1f0;
+    color: #0b6b68;
+    border-color: #0b6b68;
+    font-weight: 600;
+}
+
+.identity-hint {
+    display: block;
+    margin-top: 14rpx;
+    padding: 16rpx 20rpx;
+    border-radius: 12rpx;
+    background: #fbf6ea;
+    color: #9a7a3c;
+    font-size: 21rpx;
+    line-height: 1.6;
+}
+
+.form-input {
+    width: 100%;
+    height: 80rpx;
+    padding: 0 22rpx;
+    border-radius: 12rpx;
+    background: #f6f9f8;
+    border: 2rpx solid #e6eeec;
+    font-size: 25rpx;
+}
+
+.submit-btn {
+    margin-top: 32rpx;
+    padding: 24rpx 0;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #fff;
+    font-size: 27rpx;
+    font-weight: 600;
+    text-align: center;
+}
+
+.form-tip {
+    display: block;
+    margin-top: 16rpx;
+    font-size: 20rpx;
+    color: #a3b0ae;
+    text-align: center;
+}
+
+.link-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.link-main {
+    display: flex;
+    flex-direction: column;
+}
+
+.link-title {
+    font-size: 27rpx;
+    font-weight: 600;
+}
+
+.link-desc {
+    margin-top: 8rpx;
+    font-size: 21rpx;
+    color: #93a1a0;
+}
+
+.link-arrow {
+    font-size: 40rpx;
+    color: #0b6b68;
+}

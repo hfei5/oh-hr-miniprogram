@@ -1,0 +1,45 @@
+<view class="salary-page">
+    <view class="salary-intro">
+        <text class="intro-title">自定义薪资范围</text>
+        <text class="intro-desc">填两个数字即可，不限固定档位</text>
+    </view>
+
+    <view class="card range-card">
+        <view class="range-row">
+            <view class="range-cell">
+                <text class="range-label">最低薪资</text>
+                <input class="range-input" type="digit" placeholder="如 8" value="{{minValue}}" bindinput="handleMinInput" />
+            </view>
+            <text class="range-dash">—</text>
+            <view class="range-cell">
+                <text class="range-label">最高薪资</text>
+                <input class="range-input" type="digit" placeholder="如 15" value="{{maxValue}}" bindinput="handleMaxInput" />
+            </view>
+        </view>
+
+        <text class="unit-title">薪资单位</text>
+        <view class="unit-row">
+            <view class="unit-chip {{item.itemClass}}" wx:for="{{units}}" wx:key="value" data-value="{{item.value}}" bindtap="chooseUnit">{{item.label}}</view>
+        </view>
+
+        <view class="result-row">
+            <text class="result-label">最终显示</text>
+            <text class="result-value">{{resultText}}</text>
+        </view>
+        <text class="range-tip">只填一侧会显示「以上 / 以内」，例如 8K以上</text>
+    </view>
+
+    <view class="negotiable-card" bindtap="chooseNegotiable">
+        <text class="negotiable-title">薪资面议</text>
+        <text class="negotiable-desc">不方便公开薪资时，可显示为面议</text>
+    </view>
+</view>
+
+<view class="bottom-bar">
+    <view class="confirm-btn" bindtap="confirmSalary">{{confirmText}}</view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

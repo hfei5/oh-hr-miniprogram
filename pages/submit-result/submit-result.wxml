@@ -1,0 +1,15 @@
+<view class="page result">
+    <view class="result-icon {{iconClass}}">{{iconText}}</view>
+    <text class="result-title">{{title}}</text>
+    <text class="result-desc">{{description}}</text>
+    <view class="actions">
+        <button class="primary-btn" bindtap="viewJob">查看职位</button>
+        <button class="secondary-btn" bindtap="backHome">返回首页</button>
+        <button class="secondary-btn" bindtap="continuePost">继续发布</button>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

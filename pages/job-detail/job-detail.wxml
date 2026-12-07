@@ -1,0 +1,106 @@
+<view class="page detail" wx:if="{{job}}">
+    <view class="card detail-head">
+        <view class="share-entry" bindtap="openShare"><text class="share-entry-icon">↗</text> 分享</view>
+        <text class="job-title">{{job.title}}</text>
+        <view class="salary-line">
+            <text class="job-salary">{{job.salary}}</text>
+            <text class="job-meta">{{job.city}} · {{job.experience}} · {{job.education}}</text>
+        </view>
+        <view class="job-tags">
+            <text class="job-tag" wx:for="{{job.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+        </view>
+        <view class="detail-stats">
+            <view><text class="stat-num">{{job.views}}</text><text class="stat-label">浏览</text></view>
+            <view><text class="stat-num">{{job.headcount}}</text><text class="stat-label">招聘人数</text></view>
+            <view><text class="stat-num">{{job.deadline}}</text><text class="stat-label">截止日期</text></view>
+        </view>
+    </view>
+
+    <view class="card section">
+        <text class="section-heading">职位描述</text>
+        <text class="paragraph">{{job.desc}}</text>
+    </view>
+
+    <view class="card section">
+        <text class="section-heading">任职要求</text>
+        <text class="paragraph">{{job.requirements}}</text>
+    </view>
+
+    <!-- 工作地点：微信原生地图（腾讯底图），有坐标时展示地图 + 导航 -->
+    <view class="card section" wx:if="{{hasLocation}}">
+        <text class="section-heading">工作地点</text>
+        <text class="paragraph">{{locationText}}</text>
+        <map class="job-map" wx:if="{{showMap}}" latitude="{{mapLatitude}}" longitude="{{mapLongitude}}" markers="{{mapMarkers}}" scale="15" show-location="false"></map>
+        <view class="map-nav-btn" wx:if="{{showMap}}" bindtap="openMap">打开地图导航 →</view>
+        <text class="location-only-tip" wx:if="{{!showMap}}">该职位仅填写了文字地址</text>
+    </view>
+
+    <view class="card company-card" bindtap="goCompany" wx:if="{{company}}">
+        <image class="company-logo company-logo-img" wx:if="{{companyHasLogo}}" src="{{companyLogoUrl}}" mode="aspectFill"></image>
+        <view class="company-logo" wx:else>{{companyLogoText}}</view>
+        <view class="company-info">
+            <text class="company-name">{{company.name}}</text>
+            <text class="company-desc">{{company.industry}} · {{company.scale}} · {{company.city}}</text>
+        </view>
+        <text class="arrow">›</text>
+    </view>
+
+    <view class="offline-tip-card" wx:if="{{offline}}">
+        <text>该职位已由企业下架，暂时不接受新投递。你仍可以查看历史记录与收藏。</text>
+    </view>
+
+    <view class="tip-card" wx:if="{{showApplyBar}}">
+        <text>投递后可在「消息」中查看进度，企业回复也会同步到这里。</text>
+    </view>
+
+    <!-- 招聘者查看职位：提示不可投递，没有投递/收藏按钮 -->
+    <view class="owner-tip-card" wx:if="{{!showApplyBar}}">
+        <text>{{applyBarTip}}</text>
+    </view>
+
+    <view class="report-entry" bindtap="reportJob">发现虚假或违规职位？举报</view>
+
+    <view class="apply-bar" wx:if="{{showApplyBar}}">
+        <view class="apply-info">
+            <text class="apply-company">{{job.company}}</text>
+            <text class="apply-salary">{{job.salary}}</text>
+        </view>
+        <view class="favorite-btn {{favoriteClass}}" wx:if="{{showFavorite}}" bindtap="toggleFavorite">{{favoriteText}}</view>
+        <view class="apply-btn {{applyClass}}" bindtap="apply">{{applyText}}</view>
+        <view class="apply-btn continue-chat-btn" wx:if="{{showContinueChat}}" bindtap="continueChat">继续沟通</view>
+    </view>
+
+    <!-- 投递成功反馈：一键进入与企业的会话 -->
+    <view class="apply-success-mask" wx:if="{{showApplySuccess}}" bindtap="closeApplySuccess">
+        <view class="apply-success-box" catchtap="noop">
+            <text class="apply-success-icon">✓</text>
+            <text class="apply-success-title">投递成功</text>
+            <text class="apply-success-desc">简历与招呼语已发送给企业，可直接继续沟通，进度也可以在投递记录里查看。</text>
+            <view class="apply-success-actions">
+                <view class="apply-success-btn primary" bindtap="continueChat">继续沟通</view>
+                <view class="apply-success-btn" bindtap="viewApplicationProgress">查看进度</view>
+            </view>
+            <text class="apply-success-close" bindtap="closeApplySuccess">继续浏览职位</text>
+        </view>
+    </view>
+
+    <view class="share-mask" wx:if="{{shareOpen}}" bindtap="closeShare">
+        <view class="share-box" catchtap="noop">
+            <text class="share-heading">分享这个职位</text>
+            <text class="share-sub">发给正在找机会的朋友</text>
+            <view class="share-preview">
+                <text class="share-job-title">{{shareTitle}}</text>
+                <text class="share-copy-text" selectable="true">{{shareText}}</text>
+            </view>
+            <button class="share-primary" open-type="share">分享给微信好友</button>
+            <view class="share-secondary" bindtap="copyShare">复制分享内容</view>
+            <text class="share-foot">微信里点上方按钮可直接选择好友；预览环境请用「复制分享内容」，再粘贴发给好友。</text>
+            <view class="share-close" bindtap="closeShare">关闭</view>
+        </view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

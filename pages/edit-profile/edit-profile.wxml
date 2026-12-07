@@ -1,0 +1,83 @@
+<view class="page editor">
+    <view class="intro">
+        <text class="intro-title">编辑资料</text>
+        <text class="intro-desc">完善你的名片，让企业和同行更快认识你</text>
+    </view>
+
+    <view class="card avatar-card">
+        <view class="avatar-wrap" bindtap="chooseAvatar">
+            <image wx:if="{{avatarPath}}" class="avatar-image" src="{{avatarPath}}" mode="aspectFill"></image>
+            <view wx:else class="avatar-placeholder">{{previewAvatarText}}</view>
+            <view class="camera-badge">＋</view>
+        </view>
+        <view class="avatar-info">
+            <text class="avatar-title">上传头像</text>
+            <text class="avatar-tip">点击从相册选择或拍照更换头像</text>
+        </view>
+        <text class="avatar-arrow">›</text>
+    </view>
+
+    <view class="card form-card">
+        <view class="field">
+            <view class="field-head">
+                <text class="label">昵称 <text class="required">*</text></text>
+                <text class="field-count">{{nickname.length}}/20</text>
+            </view>
+            <input class="input" placeholder="请输入你的昵称" maxlength="20" value="{{nickname}}" bindinput="handleNicknameInput" />
+        </view>
+
+        <view class="field">
+            <view class="field-head">
+                <text class="label">个人简介</text>
+                <text class="field-count">{{introLength}}/200</text>
+            </view>
+            <textarea class="textarea" placeholder="介绍一下你的技术方向、经历和想找的机会" maxlength="200" value="{{intro}}" bindinput="handleIntroInput" />
+            <view class="intro-actions">
+                <text class="clear-intro" bindtap="clearIntro">清空</text>
+                <text class="template-hint">或一键套用模板</text>
+            </view>
+            <view class="template-list">
+                <view class="template-chip" wx:for="{{templates}}" wx:key="key" data-index="{{index}}" bindtap="applyTemplate">{{item.name}}</view>
+            </view>
+        </view>
+
+        <view class="field">
+            <view class="field-head">
+                <text class="label">擅长方向</text>
+                <text class="field-count">已选 {{selectedSkills.length}}/3</text>
+            </view>
+            <view class="skill-list">
+                <view class="skill-chip {{item.itemClass}}" wx:for="{{skills}}" wx:key="name" data-name="{{item.name}}" bindtap="toggleSkill">{{item.name}}</view>
+            </view>
+        </view>
+    </view>
+
+    <view class="section-head">
+        <view>
+            <text class="section-title">名片预览</text>
+            <text class="section-sub">保存后个人中心将这样展示</text>
+        </view>
+    </view>
+
+    <view class="card preview-card">
+        <view class="preview-head">
+            <image wx:if="{{avatarPath}}" class="preview-avatar" src="{{avatarPath}}" mode="aspectFill"></image>
+            <view wx:else class="preview-avatar preview-avatar-text">{{previewAvatarText}}</view>
+            <view class="preview-main">
+                <text class="preview-name">{{previewNickname}}</text>
+                <text class="preview-intro">{{previewIntro}}</text>
+            </view>
+        </view>
+        <view class="preview-tags" wx:if="{{selectedSkills.length > 0}}">
+            <text class="preview-tag" wx:for="{{selectedSkills}}" wx:key="*this">{{item}}</text>
+        </view>
+    </view>
+
+    <button class="primary-btn save-btn" disabled="{{saving}}" bindtap="save">{{saveBtnText}}</button>
+    <view class="tip">资料仅对你的账号可见，请填写真实信息。</view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

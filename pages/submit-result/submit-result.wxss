@@ -1,0 +1,64 @@
+.result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 160rpx;
+}
+
+.result-icon {
+    width: 140rpx;
+    height: 140rpx;
+    border-radius: 50%;
+    background: #e4f3f0;
+    color: #0b6b68;
+    font-size: 72rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-icon.failed {
+    background: #fff0ec;
+    color: #d9603f;
+}
+
+.result-title {
+    margin-top: 36rpx;
+    font-size: 38rpx;
+    font-weight: 700;
+}
+
+.result-desc {
+    margin-top: 16rpx;
+    padding: 0 40rpx;
+    text-align: center;
+    color: #7f918f;
+    font-size: 25rpx;
+    line-height: 1.7;
+}
+
+.actions {
+    width: 100%;
+    margin-top: 60rpx;
+}
+
+/* 按钮文字垂直居中：用 flex 对齐，避免小程序 button 默认 line-height / padding 导致文字偏下 */
+.primary-btn,
+.secondary-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 88rpx;
+    padding: 0;
+    line-height: normal;
+    font-size: 28rpx;
+}
+
+.secondary-btn {
+    margin-top: 20rpx;
+    background: #ffffff;
+    border: 2rpx solid #d7e4e2;
+    color: #0b6b68;
+}

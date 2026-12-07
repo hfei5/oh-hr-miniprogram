@@ -1,0 +1,104 @@
+.welfare-page {
+    padding: 24rpx 28rpx 180rpx;
+}
+
+.welfare-intro {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24rpx;
+}
+
+.intro-title {
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #183330;
+}
+
+.intro-desc {
+    margin-top: 10rpx;
+    font-size: 23rpx;
+    color: #8a9998;
+}
+
+.welfare-count {
+    margin-bottom: 18rpx;
+    padding: 14rpx 24rpx;
+    border-radius: 999rpx;
+    background: #e7f1f0;
+    color: #0b6b68;
+    font-size: 23rpx;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.welfare-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.welfare-chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 200rpx;
+    margin: 0 18rpx 18rpx 0;
+    padding: 22rpx 24rpx;
+    border-radius: 14rpx;
+    background: #f7faf9;
+    border: 2rpx solid #e7eeed;
+    box-sizing: border-box;
+}
+
+.welfare-chip.welfare-chip-active {
+    background: #e2f1ef;
+    border-color: #0b6b68;
+}
+
+.chip-label {
+    font-size: 26rpx;
+    color: #2c4543;
+}
+
+.welfare-chip-active .chip-label {
+    color: #0b6b68;
+    font-weight: 700;
+}
+
+.chip-check {
+    margin-left: 10rpx;
+    font-size: 26rpx;
+    color: #0b6b68;
+    font-weight: 700;
+}
+
+.welfare-empty {
+    padding: 60rpx 0;
+    text-align: center;
+    color: #a3b0ae;
+    font-size: 24rpx;
+}
+
+/* 底部确定栏：固定定位，页面原生滚动不受影响 */
+.welfare-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 20rpx 28rpx calc(20rpx + env(safe-area-inset-bottom));
+    background: #ffffff;
+    border-top: 2rpx solid #edf2f1;
+    z-index: 100;
+}
+
+.confirm-btn {
+    height: 88rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999rpx;
+    background: #0b6b68;
+    color: #ffffff;
+    font-size: 28rpx;
+    font-weight: 600;
+}

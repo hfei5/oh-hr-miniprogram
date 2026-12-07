@@ -1,0 +1,109 @@
+<view class="page pending-page tab-page">
+    <view class="intro">
+        <text class="intro-title">{{pageTitle}}</text>
+        <text class="intro-desc">{{summaryText}}</text>
+    </view>
+
+    <block wx:if="{{loggedIn && isRecruiter}}">
+        <view class="stats card">
+            <view class="stat-item" wx:for="{{overview}}" wx:key="label">
+                <text class="stat-value">{{item.value}}</text>
+                <text class="stat-label">{{item.label}}</text>
+            </view>
+        </view>
+
+        <scroll-view class="filter-scroll" scroll-x enable-flex>
+            <view class="filter-chip {{item.chipClass}}" wx:for="{{statusTabs}}" wx:key="key" data-key="{{item.key}}" bindtap="setStatusTab">{{item.text}} {{item.countText}}</view>
+        </scroll-view>
+
+        <view class="job-lock-bar" wx:if="{{lockedJobId}}">
+            <text class="job-lock-text">仅看「{{lockedJobTitle}}」的投递</text>
+            <text class="job-lock-clear" bindtap="clearJobLock">查看全部投递 ›</text>
+        </view>
+        <scroll-view class="filter-scroll second" scroll-x enable-flex wx:else>
+            <view class="filter-chip {{item.chipClass}}" wx:for="{{jobFilters}}" wx:key="id" data-id="{{item.id}}" bindtap="setJobFilter">{{item.text}}</view>
+        </scroll-view>
+
+        <view class="app-card card" wx:for="{{applications}}" wx:key="id">
+            <view class="app-head">
+                <view class="app-avatar">{{item.avatarText}}</view>
+                <view class="app-head-main">
+                    <view class="app-name-line">
+                        <text class="app-name">{{item.applicantName}}</text>
+                        <text class="app-badge {{item.statusClass}}">{{item.statusText}}</text>
+                    </view>
+                    <text class="app-job">{{item.jobTitle}}</text>
+                    <text class="app-meta">{{item.metaText}}</text>
+                </view>
+            </view>
+
+            <text class="app-summary" wx:if="{{item.showSummary}}">{{item.summaryText}}</text>
+            <view class="app-detail" wx:if="{{item.showEdu}}">
+                <text class="detail-label">教育</text>
+                <text class="detail-text">{{item.eduText}}</text>
+            </view>
+            <view class="app-detail" wx:if="{{item.showWork}}">
+                <text class="detail-label">经历</text>
+                <text class="detail-text">{{item.workText}}</text>
+            </view>
+            <view class="app-skills" wx:if="{{item.showSkills}}">
+                <text class="app-skill" wx:for="{{item.skillTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+            </view>
+
+            <view class="match-box" wx:if="{{item.showMatch}}">
+                <view class="match-head">
+                    <text class="match-title">人岗匹配度</text>
+                    <text class="match-score {{item.matchLevelClass}}">{{item.matchScoreText}} · {{item.matchLevelText}}</text>
+                </view>
+                <text class="match-reason" wx:if="{{item.matchReasonText}}">✓ {{item.matchReasonText}}</text>
+                <text class="match-gap" wx:if="{{item.showMatchGap}}">待补 {{item.matchGapText}}</text>
+            </view>
+
+            <view class="app-actions">
+                <text class="app-btn primary" data-id="{{item.id}}" data-action="progress" catchtap="handleAppAction">看简历</text>
+                <text class="app-btn" wx:if="{{item.showChat}}" data-id="{{item.id}}" data-action="chat" catchtap="handleAppAction">打招呼</text>
+                <text class="app-btn" wx:if="{{item.showViewed}}" data-id="{{item.id}}" data-action="viewed" catchtap="handleAppAction">标已看</text>
+                <text class="app-btn" wx:if="{{item.showInvite}}" data-id="{{item.id}}" data-action="invite" catchtap="handleAppAction">邀面试</text>
+                <text class="app-btn primary" wx:if="{{item.showHire}}" data-id="{{item.id}}" data-action="hire" catchtap="handleAppAction">录用</text>
+                <text class="app-btn warn" wx:if="{{item.showRevert}}" data-id="{{item.id}}" data-action="revertHire" catchtap="handleAppAction">撤销录用</text>
+                <text class="app-btn danger" wx:if="{{item.showReject}}" data-id="{{item.id}}" data-action="reject" catchtap="handleAppAction">不合适</text>
+                <text class="app-btn ghost" data-id="{{item.id}}" data-action="favorite" catchtap="handleAppAction">{{item.favoriteText}}</text>
+            </view>
+        </view>
+
+        <view class="empty-state" wx:if="{{appsEmpty}}">
+            <text class="empty-icon">○</text>
+            <text>{{emptyText}}</text>
+            <text class="empty-tip" bindtap="goWorkbench">返回工作台 →</text>
+        </view>
+    </block>
+
+    <view class="empty-state" wx:if="{{!loggedIn || !isRecruiter}}">
+        <text class="empty-icon">○</text>
+        <text>请以招聘者身份登录后查看</text>
+    </view>
+
+    <view class="cust-tabbar">
+        <view class="cust-tabbar-item" wx:for="{{tabItems}}" wx:key="key" data-key="{{item.key}}" bindtap="onTabTap">
+            <image class="cust-tabbar-icon" src="{{item.iconPath}}" mode="aspectFit"></image>
+            <text class="cust-tabbar-text {{item.textClass}}">{{item.text}}</text>
+        </view>
+    </view>
+</view>
+
+<!-- 录用 / 撤销录用二次确认弹层 -->
+<view class="confirm-mask" wx:if="{{showConfirm}}" bindtap="closeConfirm">
+    <view class="confirm-dialog" catchtap="noop">
+        <text class="confirm-title">{{confirmTitle}}</text>
+        <text class="confirm-desc">{{confirmDesc}}</text>
+        <view class="confirm-actions">
+            <view class="confirm-btn cancel" bindtap="closeConfirm">取消</view>
+            <view class="confirm-btn ok" bindtap="confirmAction">{{confirmBtnText}}</view>
+        </view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

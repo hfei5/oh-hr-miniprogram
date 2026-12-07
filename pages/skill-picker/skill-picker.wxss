@@ -1,0 +1,133 @@
+.skill-page {
+    padding: 24rpx 28rpx 60rpx;
+}
+
+.skill-intro {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20rpx;
+}
+
+.intro-title {
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #183330;
+}
+
+.intro-desc {
+    margin-top: 10rpx;
+    font-size: 23rpx;
+    color: #8a9998;
+}
+
+.search-bar {
+    margin-bottom: 20rpx;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    height: 80rpx;
+    padding: 0 20rpx;
+    background: #ffffff;
+    border: 2rpx solid #e8efee;
+    border-radius: 999rpx;
+}
+
+.search-icon {
+    margin-right: 12rpx;
+    font-size: 24rpx;
+}
+
+.search-input {
+    flex: 1;
+    font-size: 25rpx;
+    color: #162b2a;
+}
+
+.search-clear {
+    padding: 0 10rpx;
+    font-size: 30rpx;
+    color: #8a9998;
+}
+
+.selected-tip {
+    margin-bottom: 18rpx;
+    padding: 16rpx 22rpx;
+    background: #e7f1f0;
+    border-radius: 12rpx;
+    color: #0b6b68;
+    font-size: 23rpx;
+}
+
+.skill-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.skill-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 24rpx;
+    margin-bottom: 14rpx;
+    background: #ffffff;
+    border: 2rpx solid #e8efee;
+    border-radius: 18rpx;
+}
+
+.skill-item-active {
+    background: #f0f8f6;
+    border-color: #0b6b68;
+}
+
+.skill-icon {
+    width: 64rpx;
+    height: 64rpx;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16rpx;
+    color: #ffffff;
+    font-size: 27rpx;
+}
+
+.skill-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-left: 18rpx;
+}
+
+.skill-name {
+    font-size: 27rpx;
+    font-weight: 700;
+    color: #183330;
+}
+
+.skill-desc {
+    margin-top: 8rpx;
+    font-size: 22rpx;
+    color: #6e8381;
+    line-height: 1.5;
+}
+
+.skill-count {
+    margin-top: 8rpx;
+    font-size: 20rpx;
+    color: #a3b0ae;
+}
+
+.skill-check {
+    margin-left: 12rpx;
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #0b6b68;
+}
+
+.empty-tip {
+    padding: 80rpx 0;
+    text-align: center;
+    font-size: 24rpx;
+    color: #a3b0ae;
+}

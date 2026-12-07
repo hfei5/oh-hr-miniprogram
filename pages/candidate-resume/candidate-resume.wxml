@@ -1,0 +1,129 @@
+<view class="page resume-page">
+    <view class="card error-card" wx:if="{{errorText}}">
+        <text class="prompt-title">{{errorText}}</text>
+        <view class="outline-btn" bindtap="goBack">返回上一页</view>
+    </view>
+
+    <block wx:if="{{!errorText}}">
+        <view class="card hero">
+            <view class="person-head">
+                <view class="avatar">{{avatarText}}</view>
+                <view class="person-main">
+                    <text class="person-name">{{name}}</text>
+                    <text class="person-intent">{{intent}}</text>
+                </view>
+                <view class="percent-box">
+                    <text class="percent-value">{{percentText}}</text>
+                    <text class="percent-label">完整度</text>
+                </view>
+            </view>
+            <text class="app-meta">{{appMeta}}</text>
+        </view>
+
+        <view class="card section match-section" wx:if="{{showMatch}}">
+            <view class="match-head">
+                <text class="section-title">人岗匹配度</text>
+                <text class="match-score {{matchLevelClass}}">{{matchScoreText}} · {{matchLevelText}}</text>
+            </view>
+            <text class="match-reason" wx:if="{{matchReasonText}}">✓ {{matchReasonText}}</text>
+            <text class="match-gap" wx:if="{{showMatchGap}}">待补 {{matchGapText}}</text>
+            <text class="match-note">按技能、方向、城市、经验与学历本地计算，仅供参考</text>
+        </view>
+
+        <!-- 简历附件放最前：点开即可查看对方上传的完整简历文件 -->
+        <view class="card section attach-section" wx:if="{{showAttachments}}">
+            <view class="attach-head">
+                <text class="section-title">简历附件</text>
+                <text class="attach-hint">点击查看完整简历</text>
+            </view>
+            <view class="attach-row" wx:for="{{attachments}}" wx:key="id" data-id="{{item.id}}" bindtap="previewAttachment">
+                <view class="attach-icon">{{item.ext}}</view>
+                <view class="attach-main">
+                    <text class="attach-name">{{item.name}}</text>
+                    <text class="attach-meta">{{item.sizeText}} · 点击查看</text>
+                </view>
+                <text class="attach-open">打开</text>
+            </view>
+        </view>
+
+        <view class="card section" wx:if="{{showContact}}">
+            <text class="section-title">联系方式</text>
+            <text class="body-text">{{contactText}}</text>
+        </view>
+
+        <view class="card section" wx:if="{{showSkills}}">
+            <text class="section-title">技能标签</text>
+            <text class="body-text">{{skillText}}</text>
+        </view>
+
+        <view class="card section" wx:if="{{showIntro}}">
+            <text class="section-title">自我评价</text>
+            <text class="body-text">{{intro}}</text>
+        </view>
+
+        <view class="card section" wx:if="{{showEducation}}">
+            <text class="section-title">教育经历</text>
+            <view class="resume-item" wx:for="{{education}}" wx:key="id">
+                <text class="item-title">{{item.school}}</text>
+                <text class="item-meta">{{item.major}} · {{item.degree}} · {{item.period}}</text>
+            </view>
+        </view>
+
+        <view class="card section" wx:if="{{showWorks}}">
+            <text class="section-title">工作经历</text>
+            <view class="resume-item" wx:for="{{works}}" wx:key="id">
+                <text class="item-title">{{item.company}} · {{item.role}}</text>
+                <text class="item-meta">{{item.period}}</text>
+                <text class="item-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+            </view>
+        </view>
+
+        <view class="card section" wx:if="{{showProjects}}">
+            <text class="section-title">项目经历</text>
+            <view class="resume-item" wx:for="{{projects}}" wx:key="id">
+                <text class="item-title">{{item.name}} · {{item.role}}</text>
+                <text class="item-meta">{{item.period}}</text>
+                <text class="item-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+            </view>
+        </view>
+
+        <view class="card empty-card" wx:if="{{!hasResume}}">
+            <text class="prompt-title">候选人还没有填写简历内容</text>
+            <text class="prompt-desc">{{emptyHintText}}</text>
+        </view>
+
+        <view class="card section prep-card" wx:if="{{showAiPrep}}">
+            <view class="match-head">
+                <text class="section-title">AI 面试建议</text>
+                <text class="ai-prep-source">{{aiPrepSource}}</text>
+            </view>
+            <text class="ai-prep-loading" wx:if="{{aiPrepLoading}}">AI 正在生成，请稍候…</text>
+            <block wx:if="{{!aiPrepLoading && !aiPrepError}}">
+                <text class="ai-prep-focus" wx:if="{{aiPrepFocus}}">重点方向：{{aiPrepFocus}}</text>
+                <view class="ai-line" wx:for="{{aiPrepQuestions}}" wx:key="*this">
+                    <text class="ai-dot">•</text>
+                    <text class="ai-line-text">{{item}}</text>
+                </view>
+                <block wx:if="{{showAiPrepFlags}}">
+                    <text class="ai-prep-sub">建议澄清</text>
+                    <view class="ai-line" wx:for="{{aiPrepFlags}}" wx:key="*this">
+                        <text class="ai-dot warn">•</text>
+                        <text class="ai-line-text">{{item}}</text>
+                    </view>
+                </block>
+            </block>
+        </view>
+
+        <view class="action-row" wx:if="{{showActions}}">
+            <view class="action-btn ghost" bindtap="goProgress">看投递进度</view>
+            <view class="action-btn primary" wx:if="{{showChat}}" bindtap="greet">打招呼</view>
+            <view class="action-btn" wx:if="{{showInvite}}" bindtap="invite">邀面试</view>
+            <view class="action-btn ai" wx:if="{{showMatch}}" bindtap="aiPrep">AI 面试建议</view>
+        </view>
+    </block>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

@@ -1,0 +1,84 @@
+<view class="page manager-page">
+    <view class="intro">
+        <text class="intro-title">本机账号与岗位</text>
+        <text class="intro-desc">忘记账号或登录不回去时，可在这里找回本机账号、清理自己发布的岗位</text>
+    </view>
+
+    <view class="notice">仅用于开发 / 体验版的本机演示数据管理；正式发布版不支持越权删除。</view>
+
+    <view class="section-head">
+        <text class="section-title">本机账号</text>
+        <text class="section-count">{{accounts.length}} 个</text>
+    </view>
+
+    <view class="card empty-card" wx:if="{{accountsEmpty}}">
+        <text class="empty-text">本机还没有注册账号</text>
+        <view class="outline-btn" bindtap="goLogin">去登录 / 注册</view>
+    </view>
+
+    <view class="card account-item" wx:for="{{accounts}}" wx:key="id">
+        <view class="account-main">
+            <view class="name-row">
+                <text class="account-name">{{item.name}}</text>
+                <text class="account-role">{{item.roleText}}</text>
+                <text class="current-tag" wx:if="{{item.isCurrent}}">当前登录</text>
+            </view>
+            <text class="account-phone">{{item.phoneText}} · {{item.sourceText}}</text>
+        </view>
+        <view class="small-btn {{item.currentClass}}" data-id="{{item.id}}" bindtap="loginAs">{{item.actionText}}</view>
+    </view>
+
+    <view class="section-head">
+        <text class="section-title">本机岗位</text>
+        <text class="section-count">{{jobs.length}} 个</text>
+    </view>
+
+    <view class="clear-all-bar" wx:if="{{myJobCount > 0}}">
+        <text class="clear-all-text">当前账号发布了 {{myJobCount}} 个岗位</text>
+        <view class="clear-all-btn" bindtap="requestClearAll">一键清空</view>
+    </view>
+
+    <view class="card empty-card" wx:if="{{jobsEmpty}}">
+        <text class="empty-text">本机没有岗位</text>
+    </view>
+
+    <view class="card job-item" wx:for="{{jobs}}" wx:key="id">
+        <view class="job-head">
+            <text class="job-title">{{item.title}}</text>
+            <text class="job-status">{{item.statusText}}</text>
+        </view>
+        <text class="job-meta">{{item.metaText}}</text>
+        <text class="job-owner">{{item.ownerText}}</text>
+        <text class="job-app">{{item.applicationText}}</text>
+        <view class="delete-btn" data-id="{{item.id}}" data-title="{{item.title}}" bindtap="requestDelete">删除岗位</view>
+    </view>
+</view>
+
+<!-- 删除二次确认 -->
+<view class="confirm-mask" wx:if="{{showConfirm}}" bindtap="cancelDelete">
+    <view class="confirm-box" catchtap="noop">
+        <text class="confirm-title">删除岗位</text>
+        <text class="confirm-desc">{{confirmDesc}}</text>
+        <view class="confirm-actions">
+            <view class="confirm-btn cancel" bindtap="cancelDelete">取消</view>
+            <view class="confirm-btn danger" bindtap="confirmDelete">确认删除</view>
+        </view>
+    </view>
+</view>
+
+<!-- 一键清空二次确认 -->
+<view class="confirm-mask" wx:if="{{showClearConfirm}}" bindtap="cancelClearAll">
+    <view class="confirm-box" catchtap="noop">
+        <text class="confirm-title">清空我发布的岗位</text>
+        <text class="confirm-desc">将删除当前账号发布的全部 {{myJobCount}} 个岗位及其关联投递，不可恢复。种子示例岗位不受影响。</text>
+        <view class="confirm-actions">
+            <view class="confirm-btn cancel" bindtap="cancelClearAll">取消</view>
+            <view class="confirm-btn danger" bindtap="confirmClearAll">确认清空</view>
+        </view>
+    </view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

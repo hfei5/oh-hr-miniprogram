@@ -1,0 +1,101 @@
+<view class="page progress-page">
+    <view class="login-prompt card" wx:if="{{!found}}">
+        <text class="prompt-title">找不到这条投递进度</text>
+        <text class="prompt-desc">请从「我的投递」或「收到的投递」里选择一条记录查看，或先登录账号。</text>
+        <view class="outline-btn" bindtap="goLogin">去登录</view>
+        <view class="outline-btn" bindtap="goApplications">查看我的投递</view>
+    </view>
+
+    <block wx:if="{{found}}">
+        <view class="head-card card">
+            <view class="head-top">
+                <text class="job-title">{{jobTitle}}</text>
+                <text class="salary">{{salary}}</text>
+            </view>
+            <text class="head-company">{{company}} · {{appliedText}}</text>
+            <text class="head-candidate">{{candidateText}}</text>
+            <view class="status-pill">{{statusLabel}}</view>
+        </view>
+
+        <view class="card timeline-card">
+            <text class="card-title">投递进度</text>
+            <text class="card-sub">每一步状态变更都会记录在这里</text>
+            <view class="{{item.nodeClass}}" wx:for="{{nodes}}" wx:key="key">
+                <view class="timeline-rail">
+                    <view class="{{item.dotClass}}">{{item.dotText}}</view>
+                    <view class="timeline-line"></view>
+                </view>
+                <view class="timeline-body">
+                    <view class="timeline-title-row">
+                        <text class="timeline-title">{{item.title}}</text>
+                        <text class="timeline-state">{{item.stateText}}</text>
+                    </view>
+                    <text class="timeline-desc">{{item.desc}}</text>
+                    <text class="timeline-time">{{item.timeText}}</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="card action-card">
+            <text class="card-title">快捷操作</text>
+            <view class="action-row">
+                <view class="action-btn" bindtap="goJob">查看职位</view>
+                <view class="action-btn" wx:if="{{showInterviewEntry}}" bindtap="goInterview">查看面试日程</view>
+                <view class="action-btn" wx:if="{{isRecruiter}}" bindtap="goReceived">返回收到的投递</view>
+                <view class="action-btn" wx:if="{{!isRecruiter}}" bindtap="goApplications">返回我的投递</view>
+            </view>
+        </view>
+
+        <view class="card resume-card" wx:if="{{showResume}}">
+            <view class="resume-head">
+                <text class="card-title">{{resumeTitle}}</text>
+                <text class="resume-percent">{{resumePercentText}}</text>
+            </view>
+            <text class="resume-name">{{resume.name}}</text>
+            <text class="resume-intent">{{resume.intent}}</text>
+            <text class="resume-contact" wx:if="{{showResumeContact}}">{{resume.contactText}}</text>
+            <text class="resume-intro" wx:if="{{showResumeIntro}}">{{resume.intro}}</text>
+            <text class="resume-skills" wx:if="{{showResumeSkills}}">技能：{{resumeSkillText}}</text>
+
+            <text class="resume-group-title" wx:if="{{showEducation}}">教育经历</text>
+            <view class="resume-item" wx:for="{{resume.education}}" wx:key="id">
+                <text class="resume-item-title">{{item.school}}</text>
+                <text class="resume-item-meta">{{item.major}} · {{item.degree}} · {{item.period}}</text>
+            </view>
+
+            <text class="resume-group-title" wx:if="{{showWorks}}">工作经历</text>
+            <view class="resume-item" wx:for="{{resume.works}}" wx:key="id">
+                <text class="resume-item-title">{{item.company}} · {{item.role}}</text>
+                <text class="resume-item-meta">{{item.period}}</text>
+                <text class="resume-item-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+            </view>
+
+            <text class="resume-group-title" wx:if="{{showProjects}}">项目经历</text>
+            <view class="resume-item" wx:for="{{resume.projects}}" wx:key="id">
+                <text class="resume-item-title">{{item.name}} · {{item.role}}</text>
+                <text class="resume-item-meta">{{item.period}}</text>
+                <text class="resume-item-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+            </view>
+
+            <text class="resume-group-title" wx:if="{{showResumeAttachments}}">附件</text>
+            <view class="resume-attach" wx:for="{{resumeAttachments}}" wx:key="id">
+                <text class="resume-attach-name">{{item.name}}</text>
+                <text class="resume-attach-meta">{{item.extText}} · {{item.sizeText}}</text>
+                <text class="resume-attach-open" data-id="{{item.id}}" bindtap="previewResumeAttachment">打开</text>
+            </view>
+        </view>
+
+        <view class="card resume-empty" wx:if="{{resumeEmpty}}">
+            <text class="card-title">还没有附上简历</text>
+            <text class="empty-desc">完善简历后再投递，企业能更快了解你。</text>
+            <view class="outline-btn" wx:if="{{!isRecruiter}}" bindtap="goResume">去完善简历</view>
+        </view>
+
+        <text class="foot-hint">进度由企业处理投递时更新，如有疑问可在消息里与企业沟通。</text>
+    </block>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

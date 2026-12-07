@@ -1,0 +1,35 @@
+<view class="skill-page">
+    <view class="skill-intro">
+        <text class="intro-title">选择技术方向</text>
+        <text class="intro-desc">共 {{totalCount}} 个方向，选择最贴合岗位的一类</text>
+    </view>
+
+    <view class="search-bar">
+        <view class="search-box">
+            <text class="search-icon">🔍</text>
+            <input class="search-input" placeholder="搜索技术方向" value="{{keyword}}" bindinput="handleSearchInput" />
+            <text class="search-clear" wx:if="{{keyword}}" bindtap="clearSearch">×</text>
+        </view>
+    </view>
+
+    <view class="selected-tip" wx:if="{{selectedName}}">当前选择：{{selectedName}}</view>
+
+    <view class="skill-list">
+        <view class="{{item.itemClass}}" wx:for="{{items}}" wx:key="id" data-value="{{item.name}}" bindtap="selectSkill">
+            <view class="skill-icon" style="background:{{item.color}}">{{item.icon}}</view>
+            <view class="skill-body">
+                <text class="skill-name">{{item.name}}</text>
+                <text class="skill-desc">{{item.desc}}</text>
+                <text class="skill-count">{{item.countText}}</text>
+            </view>
+            <text class="skill-check" wx:if="{{item.showCheck}}">✓</text>
+        </view>
+    </view>
+
+    <view class="empty-tip" wx:if="{{items.length === 0}}">没有匹配的技术方向</view>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>

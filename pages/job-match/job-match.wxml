@@ -1,0 +1,76 @@
+<view class="page match-page">
+    <view class="login-prompt card" wx:if="{{!loggedIn}}">
+        <text class="prompt-title">登录后查看智能匹配岗位</text>
+        <text class="prompt-desc">根据你的简历计算人岗匹配度，排序推荐更合适的机会。</text>
+        <view class="primary-btn" bindtap="goLogin">立即登录</view>
+    </view>
+
+    <view class="role-prompt card" wx:if="{{loggedIn && !isSeeker}}">
+        <text class="prompt-title">智能匹配仅对求职者开放</text>
+        <text class="prompt-desc">招聘者账号可以在「待处理投递」里查看候选人与职位的匹配度。</text>
+        <view class="outline-btn" bindtap="goJobs">返回职位管理</view>
+    </view>
+
+    <block wx:if="{{showList}}">
+        <view class="card intro-card">
+            <text class="intro-title">智能匹配岗位</text>
+            <text class="intro-desc">{{hintText}}</text>
+            <view class="outline-btn mini-btn" wx:if="{{!hasResume}}" bindtap="goResume">去完善简历</view>
+        </view>
+
+        <view class="result-text">{{resultText}}</view>
+
+        <view class="card job-card" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="openJob">
+            <view class="job-head">
+                <view class="job-main">
+                    <text class="job-title">{{item.title}}</text>
+                    <text class="job-meta">{{item.company}} · {{item.city}}</text>
+                </view>
+                <view class="score-box">
+                    <text class="score-value {{item.levelClass}}">{{item.scoreText}}</text>
+                    <text class="score-label">{{item.levelText}}</text>
+                </view>
+            </view>
+            <text class="job-salary">{{item.salary}}</text>
+            <view class="match-row">
+                <text class="match-chip good">✓ {{item.reasonText}}</text>
+            </view>
+            <view class="match-row" wx:if="{{item.hasGap}}">
+                <text class="match-chip gap">待补 {{item.gapText}}</text>
+            </view>
+            <view class="ai-toggle" data-id="{{item.id}}" catchtap="toggleAi">
+                <text>{{item.aiToggleText}}</text>
+            </view>
+            <view class="ai-panel" wx:if="{{item.aiOpen}}">
+                <text class="ai-loading" wx:if="{{item.aiLoading}}">AI 正在分析，请稍候…</text>
+                <block wx:if="{{item.aiDone}}">
+                    <text class="ai-score">{{item.aiScoreText}}</text>
+                    <text class="ai-source">{{item.aiSourceText}}</text>
+                    <text class="ai-sub-title">匹配点</text>
+                    <view class="ai-line" wx:for="{{item.aiReasons}}" wx:for-item="reason" wx:key="*this">
+                        <text class="ai-dot">•</text><text class="ai-line-text">{{reason}}</text>
+                    </view>
+                    <block wx:if="{{item.aiGaps.length > 0}}">
+                        <text class="ai-sub-title">待补短板</text>
+                        <view class="ai-line" wx:for="{{item.aiGaps}}" wx:for-item="gap" wx:key="*this">
+                            <text class="ai-dot warn">•</text><text class="ai-line-text">{{gap}}</text>
+                        </view>
+                    </block>
+                    <view class="ai-advice" wx:if="{{item.aiAdvice}}">{{item.aiAdvice}}</view>
+                </block>
+            </view>
+        </view>
+
+        <view class="card empty-card" wx:if="{{showEmpty}}">
+            <text class="prompt-title">暂无可匹配的职位</text>
+            <text class="prompt-desc">过一会儿再来看看，或者到「找职位」按方向筛选。</text>
+        </view>
+
+        <view class="outline-btn back-btn" bindtap="goJobs">返回找职位</view>
+    </block>
+</view>
+
+<!-- 全局轻提示：居中显示，2 秒后自动消失 -->
+<view class="global-toast-mask" wx:if="{{globalToastShow}}">
+    <view class="global-toast-box">{{globalToastText}}</view>
+</view>
